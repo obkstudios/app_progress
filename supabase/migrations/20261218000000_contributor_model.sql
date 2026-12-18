@@ -552,6 +552,18 @@ create policy "lectify: contributors edit own draft notes" on public.notes
   );
 -- No insert policy for notes: the AI pipeline creates them (service role).
 
+-- Table privileges. Policies decide WHICH rows a user may touch, but the
+-- role also needs permission on the table itself. Tables created by hand
+-- in the SQL editor don't always get these, which makes every query fail
+-- with "permission denied" (the signup page then shows no universities
+-- and login says it can't find your profile).
+grant select                 on public.universities to anon, authenticated;
+grant select, update         on public.profiles     to authenticated;
+grant select                 on public.courses      to authenticated;
+grant select, insert, delete on public.enrollments  to authenticated;
+grant select, insert         on public.recordings   to authenticated;
+grant select, update         on public.notes        to authenticated;
+
 -- ---------------------------------------------------------------------
 -- STEP 7. Storage bucket for audio. Private: files sit under
 -- "<user id>/<file>", and each contributor can only upload/read their own.

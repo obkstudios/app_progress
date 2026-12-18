@@ -17,6 +17,7 @@ function SignUpForm() {
   const [showSuggestions, setShowSuggestions] = useState(false)
   const [signUpMessage, setSignUpMessage] = useState("")
   const [showPassword, setShowPassword] = useState(false)
+  const [formError, setFormError] = useState("")
 
   useEffect(() => {
     async function fetchUni() {
@@ -39,6 +40,13 @@ function SignUpForm() {
 
   function handleSubmit(e) {
     e.preventDefault()
+    setFormError("")
+    // The Courses page matches this name against the programme course lists,
+    // so it must be one of the names in programs.js, not free text.
+    if (!programs.includes(program)) {
+      setFormError("Please pick your programme from the suggestions under the Programme of Study box.")
+      return
+    }
     const formData = {
       fullName: fullName,
       email: email,
@@ -66,6 +74,7 @@ function SignUpForm() {
     })
     if (error) {
       console.log(error.message)
+      setFormError(error.message)
       return
     }
     if (!data.session) {
@@ -248,6 +257,8 @@ function SignUpForm() {
               <option value="6">Year 6</option>
             </select>
           </div>
+
+          {formError && <p className="text-red-600 text-sm mt-2">{formError}</p>}
 
           <button className="w-full flex justify-center transition-transform duration-150 ease-out hover:scale-[1.02] rounded-3xl px-4 py-2 mt-5 bg-accent text-lg font-semibold border-primary/50 border-2 text-primary">
             Sign Up
