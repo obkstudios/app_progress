@@ -1,10 +1,31 @@
 @import "tailwindcss";
 
+/*
+ * Lectify colour palette.
+ *
+ * Tailwind v4 turns every `--color-<name>` below into utilities such as
+ * bg-<name>, text-<name>, border-<name>, ring-<name> (and opacity variants like
+ * bg-primary/10). Change a colour HERE and the whole app follows; components
+ * should never hardcode the hex values.
+ */
 @theme {
-  --color-primary: #0D9488;
-  --color-secondary: #134E4A;
-  --color-secondary-hover: #0D9488;
-  --accent: #FB923C;
-  --background: #F0FDFA;
-  --text: #1E293B;
+  /* Navy: main brand colour (headings, primary buttons, nav) */
+  --color-primary: #1e1b4b;
+  --color-primary-hover: #2e2a6b;
+
+  /* Orange: highlights, call-to-action buttons, badges */
+  --color-accent: #f59e0b;
+  --color-accent-hover: #fbbf24;
+  /* A pale orange tint for subtle backgrounds (selected cards, notices) */
+  --color-accent-soft: #fef3c7;
+
+  /* Cream: page background */
+  --color-cream: #fdfaf3;
+}
+
+@layer base {
+  body {
+    background-color: var(--color-cream);
+    color: var(--color-primary);
+  }
 }

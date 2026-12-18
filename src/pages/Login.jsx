@@ -1,4 +1,4 @@
-import { useNavigate } from "react-router-dom"
+import { Link, useNavigate } from "react-router-dom"
 import { useState, useEffect } from "react"
 import { supabase } from "../lib/supabase"
 import { appName } from "../config"
@@ -33,7 +33,7 @@ function Login() {
     try {
       setLoading(true)
 
-      const { data, error } = await supabase.auth.signInWithPassword({
+      const { error } = await supabase.auth.signInWithPassword({
         email,
         password
       })
@@ -57,22 +57,22 @@ function Login() {
   }
 
   return (
-    <div className="flex justify-center items-center min-h-screen  bg-[#fdfaf3] ">
-      <form onSubmit={handleSubmit} className="w-full max-w-2xl rounded-4xl bg-white border border-[#1e1b4b]/10 p-8 shadow-sm">
+    <div className="flex justify-center items-center min-h-screen  bg-cream ">
+      <form onSubmit={handleSubmit} className="w-full max-w-2xl rounded-4xl bg-white border border-primary/10 p-8 shadow-sm">
         {/* forms */}
 
         {/* Header */}
         <div className="m-5">
-          <h1 className="text-2xl font-bold text-center text-[#1e1b4b]">Welcome back!</h1>
+          <h1 className="text-2xl font-bold text-center text-primary">Welcome back!</h1>
           <h3 className="text-center">Log in to your {appName} account</h3>
         </div>
         {/* email */}
         <div className="mb-4 ">
-          <label className="block text-lg font-semibold text-[#1e1b4b]" htmlFor="email">Email </label>
+          <label className="block text-lg font-semibold text-primary" htmlFor="email">Email </label>
           <input
             type="email"
             id="email"
-            className=" border-[#1e1b4b]/50 border-2 w-full rounded-3xl px-4 py-2"
+            className=" border-primary/50 border-2 w-full rounded-3xl px-4 py-2"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             placeholder="example@gmail.com" required />
@@ -84,12 +84,12 @@ function Login() {
 
         {/* password */}
         <div className="mb-4">
-          <label className="block text-lg font-semibold text-[#1e1b4b]" htmlFor="password">Password </label>
+          <label className="block text-lg font-semibold text-primary" htmlFor="password">Password </label>
           <div className="relative">
             <input
               type={showPassword ? "text" : "password"}
               id="password"
-              className=" border-[#1e1b4b]/50 border-2 w-full rounded-3xl px-4 py-2 pr-12"
+              className=" border-primary/50 border-2 w-full rounded-3xl px-4 py-2 pr-12"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               placeholder="Password" required />
@@ -107,22 +107,29 @@ function Login() {
 
         {loginError && <p className="text-red-600 text-sm mt-2">{loginError}</p>}
         <div>
-          <blockquote className="my-8 border-l-4 border-amber-400 pl-4 pr-2">
+          <blockquote className="my-8 border-l-4 border-accent pl-4 pr-2">
             <p className="text-center text-sm sm:text-base italic leading-relaxed text-gray-600">
               “Tell me and I forget, teach me and I may remember,
               involve me and I learn.”
             </p>
 
-            <footer className="mt-3 text-right text-sm font-medium text-[#1e1b4b]">
+            <footer className="mt-3 text-right text-sm font-medium text-primary">
               — Benjamin Franklin
             </footer>
           </blockquote>
         </div>
-        <button disabled={loading} type="submit" className="w-full flex justify-center items-center gap-2 transition-transform duration-150 ease-out hover:scale-[1.02] rounded-3xl px-4 py-2 mt-5 bg-amber-400 text-lg font-semibold border-2 text-white">
+        <button disabled={loading} type="submit" className="w-full flex justify-center items-center gap-2 transition-transform duration-150 ease-out hover:scale-[1.02] rounded-3xl px-4 py-2 mt-5 bg-accent text-lg font-semibold border-2 border-transparent text-primary">
           {
-            loading ? <><span className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin"></span>Logging In</> : "Log In"
+            loading ? <><span className="w-4 h-4 border-2 border-primary border-t-transparent rounded-full animate-spin"></span>Logging In</> : "Log In"
           }
         </button>
+
+        <div className="flex justify-center m-5">
+          <p className="mr-1">Don't have an account?</p>
+          <Link to="/signup" className="text-primary font-semibold underline-offset-4 hover:underline hover:text-accent">
+            Create one
+          </Link>
+        </div>
       </form >
     </div>
 
