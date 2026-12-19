@@ -96,7 +96,7 @@ function Landing() {
               <span className="grid h-7 w-7 place-items-center rounded-full bg-accent text-sm text-primary">1</span>
               Record
             </p>
-            <p className="mt-2 max-w-64 text-sm text-primary/70">A classmate records the lecture from their phone or laptop.</p>
+            <p className="mt-2 max-w-64 text-sm text-primary/70">A classmate records the lecture and uploads the audio, plus the slides if there are any.</p>
           </div>
           <div className="flex flex-col items-center text-center">
             <div className="grid h-24 w-24 place-items-center rounded-3xl bg-white ring-1 ring-primary/10 shadow-sm" aria-hidden="true">
@@ -145,11 +145,11 @@ function Landing() {
               </li>
               <li className="flex gap-3 text-primary/80">
                 <svg className="h-5 w-5 shrink-0 mt-0.5 text-accent" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fillRule="evenodd" d="M16.7 5.3a1 1 0 010 1.4l-7.5 7.5a1 1 0 01-1.4 0L3.3 9.7a1 1 0 011.4-1.4l3.8 3.8 6.8-6.8a1 1 0 011.4 0z" clipRule="evenodd" /></svg>
-                <span>Notes from every lecture, organized by date</span>
+                <span>Notes organized by topic, lecture by lecture</span>
               </li>
               <li className="flex gap-3 text-primary/80">
                 <svg className="h-5 w-5 shrink-0 mt-0.5 text-accent" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fillRule="evenodd" d="M16.7 5.3a1 1 0 010 1.4l-7.5 7.5a1 1 0 01-1.4 0L3.3 9.7a1 1 0 011.4-1.4l3.8 3.8 6.8-6.8a1 1 0 011.4 0z" clipRule="evenodd" /></svg>
-                <span>Choose Brief, Standard, or Detailed notes</span>
+                <span>Quizzes after every topic to test yourself</span>
               </li>
               <li className="flex gap-3 text-primary/80">
                 <svg className="h-5 w-5 shrink-0 mt-0.5 text-accent" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fillRule="evenodd" d="M16.7 5.3a1 1 0 010 1.4l-7.5 7.5a1 1 0 01-1.4 0L3.3 9.7a1 1 0 011.4-1.4l3.8 3.8 6.8-6.8a1 1 0 011.4 0z" clipRule="evenodd" /></svg>
@@ -171,7 +171,7 @@ function Landing() {
             <ul className="mt-3 flex flex-col gap-3 text-sm">
               <li className="flex gap-3 text-primary/80">
                 <svg className="h-5 w-5 shrink-0 mt-0.5 text-accent" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fillRule="evenodd" d="M16.7 5.3a1 1 0 010 1.4l-7.5 7.5a1 1 0 01-1.4 0L3.3 9.7a1 1 0 011.4-1.4l3.8 3.8 6.8-6.8a1 1 0 011.4 0z" clipRule="evenodd" /></svg>
-                <span>Record lectures right in the app</span>
+                <span>Upload lecture audio and slides</span>
               </li>
               <li className="flex gap-3 text-primary/80">
                 <svg className="h-5 w-5 shrink-0 mt-0.5 text-accent" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fillRule="evenodd" d="M16.7 5.3a1 1 0 010 1.4l-7.5 7.5a1 1 0 01-1.4 0L3.3 9.7a1 1 0 011.4-1.4l3.8 3.8 6.8-6.8a1 1 0 011.4 0z" clipRule="evenodd" /></svg>
@@ -180,10 +180,6 @@ function Landing() {
               <li className="flex gap-3 text-primary/80">
                 <svg className="h-5 w-5 shrink-0 mt-0.5 text-accent" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fillRule="evenodd" d="M16.7 5.3a1 1 0 010 1.4l-7.5 7.5a1 1 0 01-1.4 0L3.3 9.7a1 1 0 011.4-1.4l3.8 3.8 6.8-6.8a1 1 0 011.4 0z" clipRule="evenodd" /></svg>
                 <span>No extra writing, the notes are already drafted for you</span>
-              </li>
-              <li className="flex gap-3 text-primary/80">
-                <svg className="h-5 w-5 shrink-0 mt-0.5 text-accent" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fillRule="evenodd" d="M16.7 5.3a1 1 0 010 1.4l-7.5 7.5a1 1 0 01-1.4 0L3.3 9.7a1 1 0 011.4-1.4l3.8 3.8 6.8-6.8a1 1 0 011.4 0z" clipRule="evenodd" /></svg>
-                <span>Get notified the moment your notes are ready to review</span>
               </li>
             </ul>
             <Link to="/signup" className="mt-8 block rounded-full bg-accent py-3 text-center font-semibold text-primary hover:bg-accent-hover transition-colors">Sign up</Link>

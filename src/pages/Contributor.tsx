@@ -2,17 +2,24 @@ import { useEffect, useState } from "react"
 import { Link } from "react-router-dom"
 import { Mic } from "lucide-react"
 import { supabase } from "../lib/supabase"
-import { useAuth } from "../context/useAuth"
+import { useSignedInUser } from "../context/useAuth"
 import { isTestModeContributor } from "../lib/roles"
 import { formatDate } from "../lib/notes"
 import { STAGE_LABELS, formatDuration, latestNote, recordingStage } from "../lib/recordings"
 import Loader from "../components/Loader"
+import type { Course, Note, Recording } from "../types/database"
+
+// Exactly the columns the query below asks for.
+type RecordingRow = Pick<Recording, "id" | "lecturer_name" | "status" | "created_at" | "duration_seconds"> & {
+  courses: Pick<Course, "code" | "name">
+  notes: Pick<Note, "id" | "title" | "published_at" | "created_at">[]
+}
 
 // Contributor home: a big "Record" button and the history of everything
 // this contributor has recorded, with its processing status.
 function Contributor() {
-  const { user, profile } = useAuth()
-  const [recordings, setRecordings] = useState([])
+  const { user, profile } = useSignedInUser()
+  const [recordings, setRecordings] = useState<RecordingRow[]>([])
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState("")
 
@@ -79,7 +86,7 @@ function Contributor() {
                         Review & publish
                       </Link>
                     )}
-                    {stage === "published" && (
+                    {stage === "published" && note && (
                       <Link to={`/notes/${note.id}`} className="rounded-full border border-primary/20 px-4 py-1.5 text-sm font-semibold hover:border-primary">
                         View
                       </Link>

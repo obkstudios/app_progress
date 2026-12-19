@@ -1,9 +1,21 @@
-import { useEffect, useRef, useState } from "react"
+import { useEffect, useRef, useState, type ReactNode } from "react"
 import { Link } from "react-router-dom"
 import { ArrowLeft, CheckCircle2, Mic, Square } from "lucide-react"
 import { supabase } from "../lib/supabase"
-import { useAuth } from "../context/useAuth"
+import { useSignedInUser } from "../context/useAuth"
 import Loader from "../components/Loader"
+import type { Course } from "../types/database"
+
+type Phase = "setup" | "recording" | "uploading" | "done" | "error"
+
+// The browser objects used while recording; all null when not recording.
+type Media = {
+  recorder: MediaRecorder | null
+  stream: MediaStream | null
+  audioCtx: AudioContext | null
+  timer: number | null
+  raf: number | null
+}
 
 // Record a lecture in the browser, then upload it.
 //
@@ -17,23 +29,23 @@ import Loader from "../components/Loader"
 // Not built yet (planned): uploading chunks DURING the recording. Today the
 // whole file uploads after you stop, so keep this tab open until it's done.
 function RecordLecture() {
-  const { user, profile } = useAuth()
+  const { user, profile } = useSignedInUser()
 
-  const [courses, setCourses] = useState([])
+  const [courses, setCourses] = useState<Pick<Course, "id" | "code" | "name" | "lecturer">[]>([])
   const [loadingCourses, setLoadingCourses] = useState(true)
   const [courseId, setCourseId] = useState("")
   const [lecturer, setLecturer] = useState("")
   const [reference, setReference] = useState("")
 
-  const [phase, setPhase] = useState("setup")
+  const [phase, setPhase] = useState<Phase>("setup")
   const [elapsed, setElapsed] = useState(0) // seconds
   const [level, setLevel] = useState(0)     // microphone loudness, 0 to 1
   const [errorMessage, setErrorMessage] = useState("")
 
   // Browser objects that must survive re-renders but don't affect what's drawn.
-  const media = useRef({ recorder: null, stream: null, audioCtx: null, timer: null, raf: null })
-  const chunks = useRef([])
-  const audioBlob = useRef(null)
+  const media = useRef<Media>({ recorder: null, stream: null, audioCtx: null, timer: null, raf: null })
+  const chunks = useRef<Blob[]>([])
+  const audioBlob = useRef<Blob | null>(null)
   const duration = useRef(0)
 
   // Load only the courses this user is enrolled in: contributors can only
@@ -60,7 +72,7 @@ function RecordLecture() {
   // Warn before closing the tab while recording or uploading.
   useEffect(() => {
     if (phase !== "recording" && phase !== "uploading") return
-    function warn(e) {
+    function warn(e: BeforeUnloadEvent) {
       e.preventDefault()
       e.returnValue = ""
     }
@@ -68,7 +80,7 @@ function RecordLecture() {
     return () => window.removeEventListener("beforeunload", warn)
   }, [phase])
 
-  function handleCourseChange(id) {
+  function handleCourseChange(id: string) {
     setCourseId(id)
     const course = courses.find((c) => c.id === id)
     if (course?.lecturer && !lecturer) setLecturer(course.lecturer)
@@ -106,7 +118,7 @@ function RecordLecture() {
 
       // Timer: compare against the start time so it never drifts.
       const startedAt = Date.now()
-      media.current.timer = setInterval(() => {
+      media.current.timer = window.setInterval(() => {
         setElapsed(Math.floor((Date.now() - startedAt) / 1000))
       }, 500)
 
@@ -122,8 +134,9 @@ function RecordLecture() {
   }
 
   function endRecording() {
-    if (!window.confirm("End this recording and upload it?")) return
     const recorder = media.current.recorder
+    if (!recorder) return
+    if (!window.confirm("End this recording and upload it?")) return
     duration.current = elapsed
     // onstop fires after the last chunk of audio has been delivered.
     recorder.onstop = () => {
@@ -136,9 +149,15 @@ function RecordLecture() {
   }
 
   async function upload() {
+    const blob = audioBlob.current
+    if (!blob) return
+    if (!profile) {
+      setErrorMessage("We couldn't find your profile, so the recording can't be uploaded yet.")
+      setPhase("error")
+      return
+    }
     setPhase("uploading")
     setErrorMessage("")
-    const blob = audioBlob.current
     const extension = blob.type.includes("mp4") ? "m4a" : blob.type.includes("ogg") ? "ogg" : "webm"
     // Files go in a folder named after the user: the storage policy only lets
     // you write inside your own folder.
@@ -318,7 +337,9 @@ function RecordLecture() {
   )
 }
 
-function Field({ label, htmlFor, className = "", children }) {
+type FieldProps = { label: string; htmlFor: string; className?: string; children: ReactNode }
+
+function Field({ label, htmlFor, className = "", children }: FieldProps) {
   return (
     <div className={className}>
       <label htmlFor={htmlFor} className="mb-1 block text-sm font-semibold">{label}</label>
@@ -328,7 +349,7 @@ function Field({ label, htmlFor, className = "", children }) {
 }
 
 // Stop the timer, the level meter, the recorder and the microphone.
-function releaseMedia(m) {
+function releaseMedia(m: Media) {
   if (m.timer) clearInterval(m.timer)
   if (m.raf) cancelAnimationFrame(m.raf)
   if (m.recorder && m.recorder.state !== "inactive") m.recorder.stop()
@@ -338,7 +359,7 @@ function releaseMedia(m) {
 }
 
 // 3725 -> "01:02:05"
-function formatClock(totalSeconds) {
+function formatClock(totalSeconds: number) {
   const h = String(Math.floor(totalSeconds / 3600)).padStart(2, "0")
   const m = String(Math.floor((totalSeconds % 3600) / 60)).padStart(2, "0")
   const s = String(totalSeconds % 60).padStart(2, "0")
@@ -347,9 +368,9 @@ function formatClock(totalSeconds) {
 
 // Turn Supabase errors into something a student understands. A
 // "row-level security" error means the database refused the action.
-function friendlyError(error) {
-  const text = `${error?.message ?? ""} ${error?.code ?? ""}`
-  if (text.includes("row-level security") || text.includes("42501") || error?.statusCode === "403") {
+function friendlyError(error: { message?: string; code?: string; statusCode?: string }) {
+  const text = `${error.message ?? ""} ${error.code ?? ""}`
+  if (text.includes("row-level security") || text.includes("42501") || error.statusCode === "403") {
     return "Upload refused: your account isn't approved as a contributor yet, or you're not enrolled in this course."
   }
   return "Upload failed. Check your internet connection and try again. Your recording is still here."

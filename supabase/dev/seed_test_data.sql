@@ -58,13 +58,10 @@ begin
 
   -- course_id is filled in automatically from the recording (trigger in the migration).
   insert into public.notes (university_id, recording_id, title,
-                            summary_brief, summary_standard, summary_detailed,
+                            summary_detailed,
                             action_items, practice_questions)
   values (
     v_uni, v_rec, 'Quadratic equations',
-    '[{"heading":"In short","body":"Solve ax² + bx + c = 0 by factorising, completing the square, or the quadratic formula. The discriminant b² − 4ac tells you how many real roots exist."}]',
-    '[{"heading":"Three ways to solve","body":"Factorising is fastest when it works. Completing the square explains where the formula comes from. The quadratic formula always works."},
-      {"heading":"The discriminant","body":"If b² − 4ac > 0 there are two real roots, = 0 one repeated root, < 0 no real roots."}]',
     '[{"heading":"1. Factorising","body":"Look for two numbers that multiply to ac and add to b. Worked example: x² − 5x + 6 = (x − 2)(x − 3)."},
       {"heading":"2. Completing the square","body":"Rewrite ax² + bx + c as a(x + b/2a)² − (b² − 4ac)/4a. This form also gives the vertex of the parabola."},
       {"heading":"3. Quadratic formula","body":"x = (−b ± √(b² − 4ac)) / 2a. Derived by completing the square on the general equation."},

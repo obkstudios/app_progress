@@ -1,11 +1,21 @@
-import { useEffect, useState } from "react"
+import { useEffect, useState, type ReactNode } from "react"
 import { Link, useNavigate, useParams } from "react-router-dom"
 import { ArrowLeft, Plus, Send, Trash2 } from "lucide-react"
 import { supabase } from "../lib/supabase"
-import { useAuth } from "../context/useAuth"
-import { ACTION_TYPES, SUMMARY_LEVELS, formatDate } from "../lib/notes"
+import { useSignedInUser } from "../context/useAuth"
+import { ACTION_TYPES, formatDate } from "../lib/notes"
 import { formatDuration, latestNote } from "../lib/recordings"
 import Loader from "../components/Loader"
+import type { ActionType, Course, Note, Recording } from "../types/database"
+
+// A recording joined to its course and notes (see the query below).
+type ReviewRecording = Pick<
+  Recording,
+  "id" | "lecturer_name" | "textbook_reference" | "status" | "created_at" | "duration_seconds"
+> & { courses: Pick<Course, "code" | "name">; notes: Note[] }
+
+// The note columns that hold a list the contributor can edit.
+type ListField = "summary_detailed" | "action_items" | "practice_questions"
 
 // Contributor reviews the AI-drafted notes for one of THEIR recordings,
 // edits anything, saves a draft, and publishes.
@@ -13,13 +23,12 @@ import Loader from "../components/Loader"
 // Once published, notes can't be edited or deleted. The database policy
 // only allows updates while published_at is empty (the archive is permanent).
 function ReviewNotes() {
-  const { recordingId } = useParams()
-  const { user } = useAuth()
+  const { recordingId = "" } = useParams()
+  const { user } = useSignedInUser()
   const navigate = useNavigate()
 
-  const [recording, setRecording] = useState(null)
-  const [draft, setDraft] = useState(null) // the note being edited
-  const [level, setLevel] = useState("summary_standard")
+  const [recording, setRecording] = useState<ReviewRecording | null>(null)
+  const [draft, setDraft] = useState<Note | null>(null) // the note being edited
   const [loading, setLoading] = useState(true)
   const [saving, setSaving] = useState(false)
   const [message, setMessage] = useState("")
@@ -74,27 +83,30 @@ function ReviewNotes() {
   }
 
   // ---- Editing helpers: each returns a new copy of draft (never mutate state) ----
-  const updateField = (field, value) => setDraft({ ...draft, [field]: value })
+  // F is the column being edited, so TypeScript can check that the new value
+  // fits it: Note[F][number] means "one item of that column's list".
+  const updateField = <F extends keyof Note>(field: F, value: Note[F]) => setDraft({ ...draft, [field]: value })
 
-  const updateListItem = (field, index, patch) =>
-    updateField(field, draft[field].map((item, i) => (i === index ? { ...item, ...patch } : item)))
-  const removeListItem = (field, index) => updateField(field, draft[field].filter((_, i) => i !== index))
-  const addListItem = (field, item) => updateField(field, [...(draft[field] ?? []), item])
+  const listOf = <F extends ListField>(field: F) => (draft[field] ?? []) as Note[F][number][]
+  const updateListItem = <F extends ListField>(field: F, index: number, patch: Partial<Note[F][number]>) =>
+    updateField(field, listOf(field).map((item, i) => (i === index ? { ...item, ...patch } : item)) as Note[F])
+  const removeListItem = (field: ListField, index: number) =>
+    updateField(field, listOf(field).filter((_, i) => i !== index) as Note[ListField])
+  const addListItem = <F extends ListField>(field: F, item: Note[F][number]) =>
+    updateField(field, [...listOf(field), item] as Note[F])
 
-  const updateOption = (qIndex, optIndex, value) => {
+  const updateOption = (qIndex: number, optIndex: number, value: string) => {
     const question = draft.practice_questions[qIndex]
     const options = question.options.map((o, i) => (i === optIndex ? value : o))
     updateListItem("practice_questions", qIndex, { options })
   }
 
   // Save to the database. `publish` also sets published_at.
-  async function save(publish) {
+  const save = async (publish: boolean) => {
     setSaving(true)
     setMessage("")
-    const changes = {
+    const changes: Partial<Note> = {
       title: draft.title,
-      summary_brief: draft.summary_brief,
-      summary_standard: draft.summary_standard,
       summary_detailed: draft.summary_detailed,
       action_items: draft.action_items,
       practice_questions: draft.practice_questions,
@@ -116,7 +128,7 @@ function ReviewNotes() {
     else setMessage("Draft saved.")
   }
 
-  function handlePublish() {
+  const handlePublish = () => {
     const ok = window.confirm(
       `Publish these notes? Everyone enrolled in ${recording.courses?.code} will be able to read them. ` +
         "Published notes can't be edited or deleted.",
@@ -124,7 +136,7 @@ function ReviewNotes() {
     if (ok) save(true)
   }
 
-  const sections = draft[level] ?? []
+  const sections = draft.summary_detailed ?? []
   const actionItems = draft.action_items ?? []
   const questions = draft.practice_questions ?? []
 
@@ -170,41 +182,30 @@ function ReviewNotes() {
         />
       </Card>
 
-      {/* Summaries: one tab per depth */}
-      <Card title="Summary">
-        <div className="mb-4 inline-flex rounded-full border border-primary/15 bg-cream p-1">
-          {SUMMARY_LEVELS.map((option) => (
-            <button
-              key={option.key}
-              onClick={() => setLevel(option.key)}
-              className={`rounded-full px-4 py-1.5 text-sm font-semibold ${level === option.key ? "bg-primary text-white" : "text-primary/60"}`}
-            >
-              {option.label}
-            </button>
-          ))}
-        </div>
+      {/* Notes: one version only */}
+      <Card title="Notes">
         <div className="space-y-3">
           {sections.map((section, i) => (
             <div key={i} className="rounded-2xl border border-primary/10 p-3">
               <div className="flex gap-2">
                 <input
                   value={section.heading ?? ""}
-                  onChange={(e) => updateListItem(level, i, { heading: e.target.value })}
+                  onChange={(e) => updateListItem("summary_detailed", i, { heading: e.target.value })}
                   placeholder="Heading"
                   className="flex-1 rounded-xl border border-primary/20 px-3 py-1.5 font-semibold"
                 />
-                <IconButton label="Remove section" onClick={() => removeListItem(level, i)} />
+                <IconButton label="Remove section" onClick={() => removeListItem("summary_detailed", i)} />
               </div>
               <textarea
                 rows={4}
                 value={section.body ?? ""}
-                onChange={(e) => updateListItem(level, i, { body: e.target.value })}
+                onChange={(e) => updateListItem("summary_detailed", i, { body: e.target.value })}
                 className="mt-2 w-full rounded-xl border border-primary/20 px-3 py-2 text-sm"
               />
             </div>
           ))}
         </div>
-        <AddButton onClick={() => addListItem(level, { heading: "", body: "" })}>Add section</AddButton>
+        <AddButton onClick={() => addListItem("summary_detailed", { heading: "", body: "" })}>Add section</AddButton>
       </Card>
 
       {/* Action items */}
@@ -214,7 +215,7 @@ function ReviewNotes() {
             <div key={i} className="flex flex-col gap-2 sm:flex-row">
               <select
                 value={item.type ?? "other"}
-                onChange={(e) => updateListItem("action_items", i, { type: e.target.value })}
+                onChange={(e) => updateListItem("action_items", i, { type: e.target.value as ActionType })}
                 className="rounded-xl border border-primary/20 px-3 py-1.5 text-sm"
               >
                 {Object.entries(ACTION_TYPES).map(([value, label]) => (
@@ -296,7 +297,7 @@ function ReviewNotes() {
   )
 }
 
-function Card({ title, children }) {
+function Card({ title, children }: { title: string; children: ReactNode }) {
   return (
     <section className="mt-6 rounded-3xl border border-primary/10 bg-white p-5 sm:p-6">
       <h2 className="mb-3 text-lg font-bold">{title}</h2>
@@ -305,7 +306,7 @@ function Card({ title, children }) {
   )
 }
 
-function AddButton({ onClick, children }) {
+function AddButton({ onClick, children }: { onClick: () => void; children: ReactNode }) {
   return (
     <button onClick={onClick} className="mt-3 inline-flex items-center gap-1 rounded-full border border-primary/20 px-3 py-1.5 text-sm font-semibold hover:border-primary">
       <Plus size={16} /> {children}
@@ -313,7 +314,7 @@ function AddButton({ onClick, children }) {
   )
 }
 
-function IconButton({ label, onClick }) {
+function IconButton({ label, onClick }: { label: string; onClick: () => void }) {
   return (
     <button onClick={onClick} aria-label={label} title={label} className="shrink-0 rounded-full p-2 text-primary/40 hover:bg-red-50 hover:text-red-600">
       <Trash2 size={16} />

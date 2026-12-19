@@ -2,8 +2,9 @@ import { useEffect, useMemo, useState } from "react"
 import { useNavigate, useSearchParams } from "react-router-dom"
 import { Check, Search } from "lucide-react"
 import { supabase } from "../lib/supabase"
-import { useAuth } from "../context/useAuth"
+import { useSignedInUser } from "../context/useAuth"
 import Loader from "../components/Loader"
+import type { Course, ProgramCourse } from "../types/database"
 
 // Pick the courses you take this semester. Each picked course is one row in
 // the enrollments table (profile_id + course_id). Your feed shows notes for
@@ -17,18 +18,22 @@ import Loader from "../components/Loader"
 // First visit after signup arrives with ?welcome=1: a friendlier heading,
 // and your programme's courses come pre-ticked.
 
-const SEMESTER_TITLES = { 1: "First semester", 2: "Second semester" }
+type CourseItem = Pick<Course, "id" | "code" | "name" | "lecturer">
+type ProgramRow = Pick<ProgramCourse, "course_id" | "semester">
+type CourseGroup = { title: string | null; items: CourseItem[] }
+
+const SEMESTER_TITLES: Record<number, string> = { 1: "First semester", 2: "Second semester" }
 
 function Courses() {
-  const { user, profile } = useAuth()
+  const { user, profile } = useSignedInUser()
   const navigate = useNavigate()
   const [searchParams] = useSearchParams()
   const isWelcome = searchParams.get("welcome") === "1"
 
-  const [courses, setCourses] = useState([])           // every course in the university
-  const [programCourses, setProgramCourses] = useState([]) // [{ course_id, semester }] for my programme + year
-  const [saved, setSaved] = useState(new Set())        // what's in the database
-  const [selected, setSelected] = useState(new Set())  // what's ticked on screen
+  const [courses, setCourses] = useState<CourseItem[]>([])           // every course in the university
+  const [programCourses, setProgramCourses] = useState<ProgramRow[]>([]) // [{ course_id, semester }] for my programme + year
+  const [saved, setSaved] = useState(new Set<string>())        // what's in the database
+  const [selected, setSelected] = useState(new Set<string>())  // what's ticked on screen
   const [showAll, setShowAll] = useState(false)
   const [query, setQuery] = useState("")
   const [loading, setLoading] = useState(true)
@@ -74,31 +79,30 @@ function Courses() {
   }, [user.id, program, yearGroup])
 
   // The groups of course cards to show, before searching.
-  const groups = useMemo(() => {
+  const groups = useMemo((): CourseGroup[] => {
     const byId = new Map(courses.map((c) => [c.id, c]))
 
     if (showAll) return [{ title: null, items: courses }]
 
     // My programme, grouped by semester (1, 2, then unknown).
     const programIds = new Set(programCourses.map((row) => row.course_id))
-    const bySemester = new Map()
+    const bySemester = new Map<number, CourseItem[]>()
     for (const row of programCourses) {
       const course = byId.get(row.course_id)
       if (!course) continue
       const key = row.semester ?? 0
-      if (!bySemester.has(key)) bySemester.set(key, [])
-      bySemester.get(key).push(course)
+      bySemester.set(key, [...(bySemester.get(key) ?? []), course])
     }
-    const result = [...bySemester.keys()]
-      .sort((a, b) => (a || 9) - (b || 9))
-      .map((key) => ({
+    const result: CourseGroup[] = [...bySemester]
+      .sort(([a], [b]) => (a || 9) - (b || 9))
+      .map(([key, items]) => ({
         title: SEMESTER_TITLES[key] ?? "Courses",
-        items: bySemester.get(key).sort((a, b) => a.code.localeCompare(b.code)),
+        items: items.sort((a, b) => a.code.localeCompare(b.code)),
       }))
 
     // Courses you already saved from outside your programme (electives,
     // resits...) stay visible here so you can untick them.
-    const extras = [...saved].filter((id) => !programIds.has(id)).map((id) => byId.get(id)).filter(Boolean)
+    const extras = [...saved].filter((id) => !programIds.has(id)).map((id) => byId.get(id)).filter((c) => c !== undefined)
     if (extras.length > 0) result.push({ title: "Other courses you've added", items: extras })
 
     return result
@@ -117,7 +121,7 @@ function Courses() {
       .filter((group) => group.items.length > 0)
   }, [groups, query])
 
-  function toggle(courseId) {
+  function toggle(courseId: string) {
     const next = new Set(selected)
     if (next.has(courseId)) next.delete(courseId)
     else next.add(courseId)
@@ -125,6 +129,11 @@ function Courses() {
   }
 
   async function handleSave() {
+    if (!profile) {
+      setError("We couldn't find your profile. Please refresh and try again.")
+      return
+    }
+    const universityId = profile.university_id
     setSaving(true)
     setError("")
     // Work out the difference between the database and the screen.
@@ -135,7 +144,7 @@ function Courses() {
       const rows = toAdd.map((courseId) => ({
         profile_id: user.id,
         course_id: courseId,
-        university_id: profile.university_id,
+        university_id: universityId,
       }))
       const { error } = await supabase.from("enrollments").insert(rows)
       if (error) {
@@ -162,7 +171,7 @@ function Courses() {
   if (loading) return <Loader label="Loading courses…" />
 
   const hasProgramList = programCourses.length > 0
-  const tabClass = (active) =>
+  const tabClass = (active: boolean) =>
     `rounded-full px-4 py-1.5 text-sm font-semibold transition-colors ${
       active ? "bg-primary text-white" : "text-primary/70 hover:bg-primary/5"
     }`
@@ -267,7 +276,7 @@ function Courses() {
   )
 }
 
-function CourseCard({ course, on, onToggle }) {
+function CourseCard({ course, on, onToggle }: { course: CourseItem; on: boolean; onToggle: () => void }) {
   return (
     <button
       type="button"

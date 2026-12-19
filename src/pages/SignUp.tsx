@@ -1,9 +1,19 @@
 import { Link, useNavigate } from "react-router-dom"
-import { useState, useEffect } from "react"
+import { useState, useEffect, type SubmitEvent } from "react"
 import { programs } from "./programs"
 import { appName } from "../config"
 import { supabase } from "../lib/supabase"
 import { Eye, EyeOff, MailCheck } from "lucide-react"
+import type { University } from "../types/database"
+
+type SignUpData = {
+  fullName: string
+  email: string
+  password: string
+  university: string // the university id, not its name
+  year: number
+  program: string
+}
 
 function SignUpForm() {
 
@@ -11,7 +21,7 @@ function SignUpForm() {
   const [email, setEmail] = useState("")
   const [password, setPassword] = useState("")
   const [university, setUniversity] = useState("")
-  const [uniList, setUniList] = useState([])
+  const [uniList, setUniList] = useState<University[]>([])
   const [year, setYear] = useState("")
   const [program, setProgram] = useState("")
   const [showSuggestions, setShowSuggestions] = useState(false)
@@ -38,11 +48,11 @@ function SignUpForm() {
 
   const navigate = useNavigate();
 
-  function handleSubmit(e) {
+  function handleSubmit(e: SubmitEvent<HTMLFormElement>) {
     e.preventDefault()
     setFormError("")
     // The Courses page matches this name against the programme course lists,
-    // so it must be one of the names in programs.js, not free text.
+    // so it must be one of the names in programs.ts, not free text.
     if (!programs.includes(program)) {
       setFormError("Please pick your programme from the suggestions under the Programme of Study box.")
       return
@@ -58,7 +68,7 @@ function SignUpForm() {
     supabaseSignUp(formData)
   }
 
-  async function supabaseSignUp(formData) {
+  async function supabaseSignUp(formData: SignUpData) {
     const { data, error } = await supabase.auth.signUp({
       email: formData.email,
       password: formData.password,

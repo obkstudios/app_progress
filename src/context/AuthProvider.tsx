@@ -1,21 +1,23 @@
-import { useEffect, useState } from "react"
+import { useEffect, useState, type ReactNode } from "react"
+import type { Session } from "@supabase/supabase-js"
 import { supabase } from "../lib/supabase"
 import { AuthContext } from "./authContext"
+import type { Profile } from "../types/database"
 
-// Wraps the whole app (see main.jsx). It keeps track of:
+// Wraps the whole app (see main.tsx). It keeps track of:
 //   session: the Supabase login session (null when logged out)
 //   profile: the user's row in public.profiles (name, university, is_contributor...)
 //   loading: true until we know whether someone is logged in
-function AuthProvider({ children }) {
-  const [session, setSession] = useState(null)
-  const [profile, setProfile] = useState(null)
+function AuthProvider({ children }: { children: ReactNode }) {
+  const [session, setSession] = useState<Session | null>(null)
+  const [profile, setProfile] = useState<Profile | null>(null)
   const [loading, setLoading] = useState(true)
 
   useEffect(() => {
     let active = true
 
-    async function loadProfile(newSession) {
-      let newProfile = null
+    async function loadProfile(newSession: Session | null) {
+      let newProfile: Profile | null = null
       if (newSession) {
         const { data, error } = await supabase
           .from("profiles")

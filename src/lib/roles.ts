@@ -1,3 +1,5 @@
+import type { Profile } from "../types/database"
+
 // Lectify has two roles: student (everyone) and contributor (approved by an
 // admin flipping profiles.is_contributor = true in the database).
 //
@@ -21,13 +23,13 @@ export const DEV_FORCE_CONTRIBUTOR =
   import.meta.env.DEV && import.meta.env.VITE_DEV_FORCE_CONTRIBUTOR === "true"
 
 // Returns true if this profile may use contributor features.
-export function isContributor(profile) {
+export function isContributor(profile: Profile | null) {
   if (!profile) return false
   if (DEV_FORCE_CONTRIBUTOR) return true
   return profile.is_contributor === true
 }
 
 // True when the contributor screens are only visible because of test mode.
-export function isTestModeContributor(profile) {
+export function isTestModeContributor(profile: Profile | null) {
   return DEV_FORCE_CONTRIBUTOR && profile?.is_contributor !== true
 }

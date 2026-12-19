@@ -1,22 +1,33 @@
-import { useEffect, useMemo, useState } from "react"
-import { Link } from "react-router-dom"
+import { useEffect, useMemo, useState, type ReactNode } from "react"
+import { Link, useSearchParams } from "react-router-dom"
 import { Sparkles } from "lucide-react"
 import { supabase } from "../lib/supabase"
-import { useAuth } from "../context/useAuth"
+import { useSignedInUser } from "../context/useAuth"
 import { formatDate, previewText } from "../lib/notes"
 import Loader from "../components/Loader"
+import type { Course, Note, Recording } from "../types/database"
+
+// Exactly the columns the queries below ask for.
+type FeedNote = Pick<Note, "id" | "title" | "summary_detailed" | "published_at"> & {
+  recordings: Pick<Recording, "course_id" | "lecturer_name"> & { courses: Pick<Course, "code" | "name"> }
+}
+type FeedCourse = Pick<Course, "id" | "code" | "name" | "lecturer">
 
 // The course feed: published notes for the courses you're enrolled in,
 // newest first. Every student (and contributor) lands here.
+//
+// One course is shown at a time: pick it from the course buttons at the top.
+// The choice is kept in the URL (?course=<id>), so coming back from a note
+// returns you to the same course.
 //
 // We ask for ALL published notes; Row Level Security in Supabase only returns
 // notes for courses this user is enrolled in, so the filtering is done by
 // the database, not by this page.
 function Student() {
-  const { user, profile } = useAuth()
-  const [notes, setNotes] = useState([])
-  const [courses, setCourses] = useState([])
-  const [courseFilter, setCourseFilter] = useState("all")
+  const { user, profile } = useSignedInUser()
+  const [notes, setNotes] = useState<FeedNote[]>([])
+  const [courses, setCourses] = useState<FeedCourse[]>([])
+  const [searchParams, setSearchParams] = useSearchParams()
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState("")
 
@@ -27,26 +38,44 @@ function Student() {
         // recording (lecturer, course) without notes storing those itself.
         supabase
           .from("notes")
-          .select("id, title, summary_brief, published_at, recordings!inner(course_id, lecturer_name, courses(code, name))")
+          .select("id, title, summary_detailed, published_at, recordings!inner(course_id, lecturer_name, courses(code, name))")
           .not("published_at", "is", null)
           .order("published_at", { ascending: false }),
-        supabase.from("enrollments").select("courses(id, code, name)").eq("profile_id", user.id),
+        supabase.from("enrollments").select("courses(id, code, name, lecturer)").eq("profile_id", user.id),
       ])
       if (notesRes.error || enrollmentsRes.error) {
         setError("Couldn't load your feed. Please refresh and try again.")
       } else {
         setNotes(notesRes.data)
-        setCourses(enrollmentsRes.data.map((row) => row.courses).filter(Boolean))
+        setCourses(
+          enrollmentsRes.data
+            .map((row) => row.courses)
+            .filter(Boolean)
+            .sort((a, b) => a.name.localeCompare(b.name)),
+        )
       }
       setLoading(false)
     }
     load()
   }, [user.id])
 
+  // The selected course: the one in the URL, otherwise the course with the
+  // newest note, otherwise the first course alphabetically.
+  const selectedCourse = useMemo(() => {
+    const fromUrl = courses.find((c) => c.id === searchParams.get("course"))
+    if (fromUrl) return fromUrl
+    const newest = notes.length > 0 && courses.find((c) => c.id === notes[0].recordings.course_id)
+    return newest || courses[0] || null
+  }, [courses, notes, searchParams])
+
   const visibleNotes = useMemo(
-    () => (courseFilter === "all" ? notes : notes.filter((n) => n.recordings.course_id === courseFilter)),
-    [notes, courseFilter],
+    () => (selectedCourse ? notes.filter((n) => n.recordings.course_id === selectedCourse.id) : []),
+    [notes, selectedCourse],
   )
+
+  function selectCourse(courseId: string) {
+    setSearchParams({ course: courseId }, { replace: true })
+  }
 
   if (loading) return <Loader label="Loading your feed…" />
 
@@ -62,11 +91,30 @@ function Student() {
       {error && <p className="rounded-2xl bg-red-50 p-3 text-sm text-red-700">{error}</p>}
 
       {courses.length > 0 && (
-        <div className="flex flex-wrap gap-2">
-          <FilterChip label="All courses" active={courseFilter === "all"} onClick={() => setCourseFilter("all")} />
-          {courses.map((c) => (
-            <FilterChip key={c.id} label={c.code} active={courseFilter === c.id} onClick={() => setCourseFilter(c.id)} />
-          ))}
+        <section className="border-b border-primary/10 pb-5">
+          <h2 className="mb-3 text-xs font-bold uppercase tracking-wider text-primary/50">Courses</h2>
+          <div className="flex flex-wrap gap-2">
+            {courses.map((c) => (
+              <CourseButton
+                key={c.id}
+                course={c}
+                active={selectedCourse?.id === c.id}
+                onClick={() => selectCourse(c.id)}
+              />
+            ))}
+          </div>
+        </section>
+      )}
+
+      {selectedCourse && (
+        <div>
+          <p className="text-xs font-bold uppercase tracking-wider text-accent">{selectedCourse.code}</p>
+          <h2 className="text-xl font-bold">{selectedCourse.name}</h2>
+          <p className="mt-1 text-sm text-primary/60">
+            {[selectedCourse.lecturer, `${visibleNotes.length} ${visibleNotes.length === 1 ? "note" : "notes"}`]
+              .filter(Boolean)
+              .join(" · ")}
+          </p>
         </div>
       )}
 
@@ -78,7 +126,7 @@ function Student() {
         />
       ) : visibleNotes.length === 0 ? (
         <EmptyState
-          title="No notes yet"
+          title={`No notes for ${selectedCourse?.code ?? "this course"} yet`}
           body="A contributor in your course will record the first lecture soon. Notes will appear here as soon as they're published."
         />
       ) : (
@@ -111,20 +159,26 @@ function Student() {
   )
 }
 
-function FilterChip({ label, active, onClick }) {
+// One course button. Navy by default; the selected course turns orange.
+function CourseButton({ course, active, onClick }: { course: FeedCourse; active: boolean; onClick: () => void }) {
   return (
     <button
+      type="button"
       onClick={onClick}
-      className={`rounded-full border px-3 py-1 text-xs font-semibold transition-colors ${
-        active ? "border-primary bg-primary text-white" : "border-primary/20 text-primary/70 hover:border-primary/40"
+      title={course.code}
+      aria-pressed={active}
+      className={`rounded-lg px-3 py-1.5 text-sm font-semibold transition-colors ${
+        active
+          ? "bg-accent text-primary ring-2 ring-primary"
+          : "bg-primary text-white hover:bg-primary-hover"
       }`}
     >
-      {label}
+      {course.name}
     </button>
   )
 }
 
-function EmptyState({ title, body, action }) {
+function EmptyState({ title, body, action }: { title: string; body: string; action?: ReactNode }) {
   return (
     <div className="rounded-3xl border-2 border-dashed border-primary/15 bg-white/60 p-10 text-center">
       <Sparkles className="mx-auto mb-3 text-accent" size={28} />

@@ -4,7 +4,7 @@
 --
 -- HOW TO USE
 --   1. Add one line per (programme, year, course) in the list below.
---      - program:    copy it EXACTLY from src/pages/programs.js
+--      - program:    copy it EXACTLY from src/pages/programs.ts
 --                    (same spelling, dots, brackets), or it won't match.
 --      - year_group: 1-6, the year the course is taken in.
 --      - semester:   1 or 2 (null if unsure).
@@ -34,10 +34,15 @@ create temp table lectify_pc_data (
 
 insert into lectify_pc_data (program, year_group, semester, code, name, department) values
   -- program                  year sem  code        name                         department
-  ('BSc. Computer Science',   1,   1,   'MATH 151', 'Algebra',                   'Mathematics'),
-  ('BSc. Computer Science',   1,   1,   'CSM 157',  'Introduction to Computing', 'Computer Science'),
-  ('BSc. Computer Science',   1,   1,   'PHY 151',  'Mechanics',                 'Physics'),
-  ('BSc. Mathematics',        1,   1,   'MATH 151', 'Algebra',                   'Mathematics')
+  -- BSc. Computer Science, Year 2, First semester
+  ('BSc. Computer Science',   2,   1,   'CSM 251',  'Introductory Electronics',                  'Computer Science'),
+  ('BSc. Computer Science',   2,   1,   'CSM 281',  'Object Oriented Programming with JAVA',     'Computer Science'),
+  ('BSc. Computer Science',   2,   1,   'CSM 255',  'Open Source Operating Systems',             'Computer Science'),
+  ('BSc. Computer Science',   2,   1,   'CSM 273',  'Linear and Numerical Algebra',              'Computer Science'),
+  ('BSc. Computer Science',   2,   1,   'CSM 291',  'Systems Analysis and Design I',             'Computer Science'),
+  ('BSc. Computer Science',   2,   1,   'CSM 297',  'Database Concepts and Technologies I',      'Computer Science'),
+  ('BSc. Computer Science',   2,   1,   'ENGL 263', 'Literature in English I',                   'English'),
+  ('BSc. Computer Science',   2,   1,   'CSM 265',  'Ethical and Legal Implications of Computing', 'Computer Science')
   -- ← add more lines above this one; every line but the last ends with a comma
 ;
 

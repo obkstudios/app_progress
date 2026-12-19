@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react"
 import { Navigate } from "react-router-dom"
 import { supabase } from "../lib/supabase"
-import { useAuth } from "../context/useAuth"
+import { useSignedInUser } from "../context/useAuth"
 import Loader from "../components/Loader"
 
 // Login sends everyone here. This page shows nothing itself: it checks
@@ -9,8 +9,8 @@ import Loader from "../components/Loader"
 //   no courses yet -> /courses?welcome=1 (pick your courses)
 //   has courses    -> /student (the course feed)
 function Home() {
-  const { user, profile } = useAuth()
-  const [destination, setDestination] = useState(null)
+  const { user, profile } = useSignedInUser()
+  const [destination, setDestination] = useState<string | null>(null)
 
   useEffect(() => {
     async function decide() {
@@ -19,7 +19,7 @@ function Home() {
         .select("id", { count: "exact", head: true })
         .eq("profile_id", user.id)
       if (error) console.log("Could not count enrollments:", error.message)
-      setDestination(count > 0 ? "/student" : "/courses?welcome=1")
+      setDestination((count ?? 0) > 0 ? "/student" : "/courses?welcome=1")
     }
     decide()
   }, [user.id])

@@ -1,5 +1,5 @@
 import { Link, useNavigate } from "react-router-dom"
-import { useState, useEffect } from "react"
+import { useState, useEffect, type SubmitEvent } from "react"
 import { supabase } from "../lib/supabase"
 import { appName } from "../config"
 import { Eye, EyeOff } from "lucide-react"
@@ -27,7 +27,7 @@ function Login() {
     checkSession()
   }, [navigate])
 
-  async function handleSubmit(e) {
+  async function handleSubmit(e: SubmitEvent<HTMLFormElement>) {
     e.preventDefault()
     setLoginError("")
     try {

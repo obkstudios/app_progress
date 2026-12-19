@@ -409,7 +409,7 @@ create trigger lectify_fill_note_links
   for each row execute function public.lectify_fill_note_links();
 
 -- 5d. Create a profile automatically when someone signs up, using the
--- details SignUp.jsx sends (full_name, university_id, year_group, program).
+-- details SignUp.tsx sends (full_name, university_id, year_group, program).
 -- Only created if you DON'T already have a trigger on auth.users, so an
 -- existing signup trigger isn't duplicated.
 create or replace function public.lectify_handle_new_user()

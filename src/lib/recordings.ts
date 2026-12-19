@@ -6,12 +6,18 @@
 // From those we derive one label to show the user.
 //
 // A recording normally has one notes row; if there are several, we use the newest.
-export function latestNote(recording) {
+// <N> means "whatever note columns the page asked for": you get the same ones back.
+export function latestNote<N extends { created_at: string }>(recording: { notes: N[] | null }): N | null {
   const notes = recording.notes ?? []
-  return [...notes].sort((a, b) => new Date(b.created_at) - new Date(a.created_at))[0] ?? null
+  return [...notes].sort((a, b) => new Date(b.created_at).getTime() - new Date(a.created_at).getTime())[0] ?? null
 }
 
-export function recordingStage(recording) {
+export type Stage = "processing" | "review" | "published" | "failed"
+
+export function recordingStage(recording: {
+  status: string
+  notes: { created_at: string; published_at: string | null }[] | null
+}): Stage {
   const note = latestNote(recording)
   if (note?.published_at) return "published"
   if (note) return "review"
@@ -19,7 +25,7 @@ export function recordingStage(recording) {
   return "processing"
 }
 
-export const STAGE_LABELS = {
+export const STAGE_LABELS: Record<Stage, { text: string; className: string }> = {
   processing: { text: "Processing", className: "bg-primary/5 text-primary/70" },
   review: { text: "Ready for review", className: "bg-accent-soft text-primary" },
   published: { text: "Published", className: "bg-green-100 text-green-800" },
@@ -27,7 +33,7 @@ export const STAGE_LABELS = {
 }
 
 // 3300 -> "55 min"
-export function formatDuration(seconds) {
+export function formatDuration(seconds: number | null) {
   if (!seconds) return ""
   return `${Math.round(seconds / 60)} min`
 }

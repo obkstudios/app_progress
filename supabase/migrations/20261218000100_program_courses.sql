@@ -20,7 +20,7 @@ create table if not exists public.program_courses (
   id            uuid primary key default gen_random_uuid(),
   university_id uuid not null references public.universities(id),
   -- Must match the programme name EXACTLY as students pick it at signup
-  -- (the strings in src/pages/programs.js), e.g. 'BSc. Computer Science'.
+  -- (the strings in src/pages/programs.ts), e.g. 'BSc. Computer Science'.
   program       text not null,
   course_id     uuid not null references public.courses(id) on delete cascade,
   year_group    int  not null check (year_group between 1 and 6),

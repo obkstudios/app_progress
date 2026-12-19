@@ -2,18 +2,25 @@ import { useEffect, useState } from "react"
 import { Link, useParams } from "react-router-dom"
 import { ArrowLeft, CheckCircle2, ClipboardList, MessageCircle, Sparkles } from "lucide-react"
 import { supabase } from "../lib/supabase"
-import { ACTION_TYPES, SUMMARY_LEVELS, formatDate, whatsappShareUrl } from "../lib/notes"
+import { ACTION_TYPES, formatDate, whatsappShareUrl } from "../lib/notes"
 import Loader from "../components/Loader"
+import type { Course, Note, PracticeQuestion, Recording } from "../types/database"
 
-// One lecture's notes: summary (Brief / Standard / Detailed), action items,
+// A note joined to its recording and course (see the query below).
+type FullNote = Note & {
+  recordings: Pick<Recording, "lecturer_name" | "textbook_reference" | "created_at"> & {
+    courses: Pick<Course, "code" | "name">
+  }
+}
+
+// One lecture's notes: the note sections, action items,
 // practice questions, and a WhatsApp share button.
 function NoteView() {
-  const { noteId } = useParams()
-  const [note, setNote] = useState(null)
+  const { noteId = "" } = useParams()
+  const [note, setNote] = useState<FullNote | null>(null)
   const [loading, setLoading] = useState(true)
-  const [level, setLevel] = useState("summary_standard")
   // Ticked action items live only in this browser tab for now (not saved).
-  const [done, setDone] = useState({})
+  const [done, setDone] = useState<Record<number, boolean>>({})
 
   useEffect(() => {
     async function load() {
@@ -44,14 +51,16 @@ function NoteView() {
 
   const recording = note.recordings
   const course = recording?.courses
-  const sections = note[level] ?? []
+  const sections = note.summary_detailed ?? []
   const actionItems = note.action_items ?? []
   const questions = note.practice_questions ?? []
+
+  const shareTitle = note.title || course?.name || "Lecture"
 
   function openWhatsApp() {
     const url = whatsappShareUrl({
       courseCode: course?.code ?? "",
-      title: note.title || course?.name || "Lecture",
+      title: shareTitle,
       url: window.location.href,
     })
     window.open(url, "_blank", "noopener")
@@ -79,27 +88,12 @@ function NoteView() {
           <span>{formatDate(note.published_at || recording?.created_at)}</span>
           {recording?.textbook_reference && <span>📖 {recording.textbook_reference}</span>}
         </div>
-
-        {/* Summary depth toggle */}
-        <div className="mt-5 inline-flex rounded-full border border-primary/15 bg-cream p-1">
-          {SUMMARY_LEVELS.map((option) => (
-            <button
-              key={option.key}
-              onClick={() => setLevel(option.key)}
-              className={`rounded-full px-4 py-1.5 text-sm font-semibold transition-colors ${
-                level === option.key ? "bg-primary text-white" : "text-primary/60 hover:text-primary"
-              }`}
-            >
-              {option.label}
-            </button>
-          ))}
-        </div>
       </div>
 
-      {/* Summary sections */}
+      {/* Note sections */}
       <section className="mt-6 space-y-4">
         {sections.length === 0 ? (
-          <p className="text-sm text-primary/60">No summary at this level.</p>
+          <p className="text-sm text-primary/60">No notes yet.</p>
         ) : (
           sections.map((section, i) => (
             <div key={i} className="rounded-3xl border border-primary/10 bg-white p-5">
@@ -154,9 +148,9 @@ function NoteView() {
 }
 
 // Shows one question at a time: pick an option, submit, see the answer, next.
-function PracticeQuestions({ questions }) {
+function PracticeQuestions({ questions }: { questions: PracticeQuestion[] }) {
   const [index, setIndex] = useState(0)
-  const [picked, setPicked] = useState(null)
+  const [picked, setPicked] = useState<number | null>(null)
   const [submitted, setSubmitted] = useState(false)
   const question = questions[index]
   const isLast = index === questions.length - 1

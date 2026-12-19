@@ -1,15 +1,18 @@
 import { NavLink, Outlet, useNavigate } from "react-router-dom"
-import { Home, BookOpen, Mic, ListMusic, LogOut } from "lucide-react"
+import { Home, BookOpen, Mic, ListMusic, LogOut, type LucideIcon } from "lucide-react"
 import { appName } from "../config"
 import { useAuth } from "../context/useAuth"
 import { isContributor, isTestModeContributor } from "../lib/roles"
 
+// end: true means "highlight only on this exact address, not on pages below it".
+type NavItem = { to: string; label: string; icon: LucideIcon; end?: boolean }
+
 // Everyone gets the student links. Contributors get two extra links.
-const studentLinks = [
+const studentLinks: NavItem[] = [
   { to: "/student", label: "Feed", icon: Home },
   { to: "/courses", label: "Courses", icon: BookOpen },
 ]
-const contributorLinks = [
+const contributorLinks: NavItem[] = [
   { to: "/contributor/record", label: "Record", icon: Mic },
   { to: "/contributor", label: "Recordings", icon: ListMusic, end: true },
 ]
