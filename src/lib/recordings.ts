@@ -1,7 +1,9 @@
+import type { RecordingStatus } from "../types/database"
+
 // Works out what stage a recording is at, for the contributor's history list.
 //
 // The database stores two separate facts:
-//   recordings.status  -> set by the AI pipeline: "processing" | "ready" | "failed"
+//   recordings.status  -> set by the AI pipeline (see RecordingStatus in types/database.ts)
 //   notes.published_at -> set when the contributor publishes
 // From those we derive one label to show the user.
 //
@@ -15,7 +17,7 @@ export function latestNote<N extends { created_at: string }>(recording: { notes:
 export type Stage = "processing" | "review" | "published" | "failed"
 
 export function recordingStage(recording: {
-  status: string
+  status: RecordingStatus
   notes: { created_at: string; published_at: string | null }[] | null
 }): Stage {
   const note = latestNote(recording)

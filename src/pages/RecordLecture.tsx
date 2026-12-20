@@ -181,9 +181,10 @@ function RecordLecture() {
       textbook_reference: reference.trim() || null,
       audio_path: path,
       duration_seconds: duration.current,
-      // The whole file is uploaded, so it's ready for the AI pipeline.
-      // ("recording" is your table's default, kept for future chunked uploads.)
-      status: "processing",
+      source: "browser_recording",
+      // The whole file is uploaded and waiting for the AI pipeline. The
+      // database refuses any other starting status.
+      status: "uploaded",
     })
     if (insertError) {
       console.log("Insert error:", insertError)

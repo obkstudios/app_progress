@@ -53,7 +53,7 @@ begin
   insert into public.recordings (university_id, course_id, contributor_id, lecturer_name,
                                  textbook_reference, topic, status, duration_seconds)
   values (v_uni, v_course, v_user, 'Dr. A. Owusu', 'Stroud, Engineering Mathematics Ch. 2',
-          'Quadratic equations', 'ready', 3300)
+          'Quadratic equations', 'ready_for_review', 3300)
   returning id into v_rec;
 
   -- course_id is filled in automatically from the recording (trigger in the migration).
