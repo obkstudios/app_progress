@@ -29,3 +29,44 @@
     color: var(--color-primary);
   }
 }
+
+/*
+ * .notes: how markdown notes look (see components/Markdown.tsx). Tailwind
+ * removes the browser's default heading and list styles, and markdown can't
+ * carry class names, so they're set here.
+ */
+@layer components {
+  .notes { line-height: 1.75; overflow-wrap: break-word; }
+  .notes > * + * { margin-top: 1rem; }
+  .notes h1, .notes h2 { font-size: 1.25rem; font-weight: 700; line-height: 1.4; }
+  .notes h3, .notes h4 { font-size: 1.0625rem; font-weight: 700; line-height: 1.4; }
+  .notes > * + :is(h1, h2) { margin-top: 2rem; }
+  .notes > * + :is(h3, h4) { margin-top: 1.5rem; }
+  .notes ul { list-style: disc; padding-left: 1.5rem; }
+  .notes ol { list-style: decimal; padding-left: 1.5rem; }
+  .notes li + li { margin-top: 0.375rem; }
+  .notes li::marker { color: var(--color-accent); font-weight: 700; }
+  .notes a { text-decoration: underline; text-underline-offset: 3px; }
+  .notes blockquote { border-left: 4px solid var(--color-accent); background-color: var(--color-cream); padding: 0.75rem 1rem; }
+  .notes code { background-color: var(--color-cream); border-radius: 0.25rem; padding: 0.125rem 0.375rem; font-size: 0.875em; }
+  .notes pre { background-color: var(--color-primary); color: white; border-radius: 1rem; padding: 1rem; overflow-x: auto; }
+  .notes pre code { background: none; padding: 0; }
+  .notes th, .notes td { border: 1px solid color-mix(in srgb, var(--color-primary) 15%, transparent); padding: 0.5rem 0.75rem; text-align: left; }
+  .notes th { background-color: var(--color-cream); }
+  /*
+   * Long formulas scroll sideways inside their own box on phones. The last
+   * two backgrounds are shadows at the left and right edges, showing there is
+   * more to see; the first two are white covers that move with the formula
+   * and hide each shadow once you reach that end.
+   */
+  .notes .katex-display {
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding: 0.25rem 0;
+    background:
+      linear-gradient(to right, white 40%, transparent) left / 2.5rem 100% no-repeat local,
+      linear-gradient(to left, white 40%, transparent) right / 2.5rem 100% no-repeat local,
+      linear-gradient(to right, rgb(30 27 75 / 0.25), transparent) left / 0.875rem 100% no-repeat scroll,
+      linear-gradient(to left, rgb(30 27 75 / 0.25), transparent) right / 0.875rem 100% no-repeat scroll;
+  }
+}

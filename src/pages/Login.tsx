@@ -101,6 +101,15 @@ function Login() {
               {showPassword ? <EyeOff size={20} /> : <Eye size={20} />}
             </button>
           </div>
+          <div className="mt-2 text-right">
+            <Link
+              to="/forgot-password"
+              state={{ email }}
+              className="text-sm font-semibold text-primary underline-offset-4 hover:text-accent hover:underline"
+            >
+              Forgot password?
+            </Link>
+          </div>
         </div>
 
 

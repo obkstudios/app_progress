@@ -1,4 +1,4 @@
-import type { ActionType, Note } from "../types/database"
+import type { ActionType } from "../types/database"
 
 // Small helpers shared by the note pages.
 //
@@ -14,12 +14,6 @@ export const ACTION_TYPES: Record<ActionType, string> = {
   deadline: "Deadline",
   exam_hint: "Exam hint",
   other: "Note",
-}
-
-// The first paragraph of the notes, used as a preview on feed cards.
-export function previewText(note: Pick<Note, "summary_detailed">) {
-  const first = Array.isArray(note.summary_detailed) ? note.summary_detailed[0] : null
-  return first?.body ?? ""
 }
 
 // "12 Mar 2026"

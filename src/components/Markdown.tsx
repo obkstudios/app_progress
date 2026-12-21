@@ -1,0 +1,36 @@
+import ReactMarkdown, { type Components } from "react-markdown"
+import rehypeKatex from "rehype-katex"
+import remarkGfm from "remark-gfm"
+import remarkMath from "remark-math"
+import "katex/dist/katex.min.css"
+
+// Turns markdown text into formatted notes: **bold**, lists, | tables |,
+// and LaTeX maths ($inline$ or $$on its own line$$).
+//
+// Safe for text we didn't write: react-markdown never runs HTML found in the
+// text, and it removes dangerous links such as javascript:...
+// The look of the notes is set by .notes in index.css.
+
+const components: Components = {
+  // Open links in a new tab, so students don't lose their place.
+  a: ({ href, children }) => <a href={href} target="_blank" rel="noopener noreferrer">{children}</a>,
+  // Wide tables scroll sideways by themselves instead of stretching the page.
+  table: ({ children }) => <div className="overflow-x-auto"><table>{children}</table></div>,
+}
+// For one-line text inside buttons and lists, where a paragraph isn't allowed.
+const inlineComponents: Components = { ...components, p: ({ children }) => <>{children}</> }
+
+function Markdown({ children, inline = false }: { children: string; inline?: boolean }) {
+  const content = (
+    <ReactMarkdown
+      remarkPlugins={[remarkGfm, remarkMath]}
+      rehypePlugins={[rehypeKatex]}
+      components={inline ? inlineComponents : components}
+    >
+      {children}
+    </ReactMarkdown>
+  )
+  return inline ? <span className="min-w-0 break-words">{content}</span> : <div className="notes">{content}</div>
+}
+
+export default Markdown
