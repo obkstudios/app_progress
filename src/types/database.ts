@@ -122,6 +122,7 @@ export type Quiz = {
   topic_id: string | null // null for cumulative and final quizzes
   kind: QuizKind
   after_section: number | null
+  after_part: number | null // mini quizzes only: show after this part of the topic
   quiz_order: number
   created_at: string
 }

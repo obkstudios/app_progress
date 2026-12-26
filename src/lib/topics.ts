@@ -20,7 +20,7 @@ export type FeedTopic = Pick<Topic, "id" | "course_id" | "title" | "section_orde
 }
 export type Feed = { courses: FeedCourse[]; topics: FeedTopic[] }
 
-export type QuizWithQuestions = Pick<Quiz, "id" | "kind" | "after_section" | "quiz_order"> & {
+export type QuizWithQuestions = Pick<Quiz, "id" | "kind" | "after_section" | "after_part" | "quiz_order"> & {
   quiz_questions: QuizQuestion[]
 }
 export type TopicDetail = Pick<
@@ -93,7 +93,7 @@ export async function loadTopic(topicId: string): Promise<TopicPage | null> {
     // RLS hides the lecture-wide ones until the whole lecture is published.
     supabase
       .from("quizzes")
-      .select("id, kind, after_section, quiz_order, quiz_questions(*)")
+      .select("id, kind, after_section, after_part, quiz_order, quiz_questions(*)")
       .eq("recording_id", topic.recording_id)
       .or(`topic_id.eq.${topic.id},topic_id.is.null`),
   ])
@@ -120,7 +120,8 @@ export function sortFeed(topics: FeedTopic[]): FeedTopic[] {
 const KIND_ORDER = { mini: 1, checkpoint: 2, cumulative: 3, final: 4 }
 
 // Decides which quizzes appear on a topic page:
-//   mini, checkpoint -> always (the query only returns this topic's own)
+//   mini, checkpoint -> always (the query only returns this topic's own;
+//                       TopicView puts a mini quiz with after_part between parts)
 //   cumulative       -> on the section it comes after
 //   final            -> on the last section of the lecture
 export function quizzesForTopic(

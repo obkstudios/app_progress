@@ -1,9 +1,11 @@
 import { useEffect, useMemo, useState } from "react"
 import { useNavigate, useSearchParams } from "react-router-dom"
-import { Check, Search } from "lucide-react"
+import { Check, CloudOff, Search, X } from "lucide-react"
 import { supabase } from "../lib/supabase"
 import { useSignedInUser } from "../context/useAuth"
 import Loader from "../components/Loader"
+import { FormError } from "../components/Field"
+import { useDocumentTitle } from "../hooks/useDocumentTitle"
 import type { Course, ProgramCourse } from "../types/database"
 
 // Pick the courses you take this semester. Each picked course is one row in
@@ -39,6 +41,8 @@ function Courses() {
   const [loading, setLoading] = useState(true)
   const [saving, setSaving] = useState(false)
   const [error, setError] = useState("")
+  const [loadFailed, setLoadFailed] = useState(false)
+  useDocumentTitle(isWelcome ? "Pick your courses" : "My courses")
 
   const program = profile?.program ?? ""
   const yearGroup = profile?.year_group ?? null
@@ -60,7 +64,7 @@ function Courses() {
         programQuery,
       ])
       if (coursesRes.error || enrollmentsRes.error || programRes.error) {
-        setError("Couldn't load courses. Please refresh and try again.")
+        setLoadFailed(true)
         setLoading(false)
         return
       }
@@ -170,50 +174,80 @@ function Courses() {
 
   if (loading) return <Loader label="Loading courses…" />
 
+  if (loadFailed) {
+    return (
+      <div className="card mt-2 px-6 py-12 text-center">
+        <span className="mx-auto grid h-12 w-12 place-items-center rounded-2xl bg-accent-soft text-amber-700"><CloudOff size={22} /></span>
+        <h1 className="mt-4 text-lg font-bold">We couldn't load the courses</h1>
+        <p className="mx-auto mt-1 max-w-sm text-sm text-primary/60">Check your connection, then try again.</p>
+        <button onClick={() => window.location.reload()} className="btn btn-primary mt-5">Try again</button>
+      </div>
+    )
+  }
+
   const hasProgramList = programCourses.length > 0
+  // How many ticks differ from what's saved, for the save bar.
+  const changes =
+    [...selected].filter((id) => !saved.has(id)).length + [...saved].filter((id) => !selected.has(id)).length
   const tabClass = (active: boolean) =>
-    `rounded-full px-4 py-1.5 text-sm font-semibold transition-colors ${
-      active ? "bg-primary text-white" : "text-primary/70 hover:bg-primary/5"
+    `rounded-full px-4 py-1.5 text-sm font-semibold transition-all duration-200 ${
+      active ? "bg-white text-primary shadow-[var(--shadow-card)]" : "text-primary/55 hover:text-primary"
     }`
 
   return (
-    <div className="pb-24">
-      <h1 className="text-2xl font-extrabold sm:text-3xl">
+    <div className="page-in pt-2 pb-24">
+      <h1 className="text-[1.75rem] leading-tight font-extrabold sm:text-3xl">
         {isWelcome ? "Welcome! Which courses are you taking?" : "My courses"}
       </h1>
-      <p className="mt-2 text-sm text-primary/70">
+      <p className="mt-2 max-w-xl text-[0.9375rem] leading-relaxed text-primary/60">
         {hasProgramList && isWelcome && saved.size === 0
           ? "We've ticked your programme's courses for you. Untick any you don't take, and add electives or resits from All courses."
           : "Pick every course you take this semester. Notes for these courses will show up in your feed."}
       </p>
 
       {/* My programme / All courses */}
-      <div className="mt-6 inline-flex rounded-full border-2 border-primary/10 bg-white p-1">
-        <button type="button" onClick={() => setShowAll(false)} className={tabClass(!showAll)}>
-          My programme
-        </button>
-        <button type="button" onClick={() => setShowAll(true)} className={tabClass(showAll)}>
-          All courses
-        </button>
+      <div className="mt-6 flex flex-wrap items-center gap-x-4 gap-y-2">
+        {/* A segmented control: two options in one sunken track. */}
+        <div role="group" aria-label="Which courses to show" className="inline-flex rounded-full bg-sand p-1">
+          <button type="button" aria-pressed={!showAll} onClick={() => setShowAll(false)} className={tabClass(!showAll)}>
+            My programme
+          </button>
+          <button type="button" aria-pressed={showAll} onClick={() => setShowAll(true)} className={tabClass(showAll)}>
+            All courses
+          </button>
+        </div>
+        {!showAll && program && (
+          <p className="text-sm font-medium text-primary/55">
+            {program}{yearGroup ? ` · Year ${yearGroup}` : ""}
+          </p>
+        )}
       </div>
-      {!showAll && program && (
-        <p className="mt-3 text-sm font-medium text-primary/70">
-          {program}{yearGroup ? ` · Year ${yearGroup}` : ""}
-        </p>
-      )}
 
       <div className="relative mt-4">
-        <Search size={18} className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-primary/40" />
+        <Search size={18} className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-primary/40" aria-hidden="true" />
         <input
+          type="search"
+          aria-label="Search courses"
           value={query}
           onChange={(e) => setQuery(e.target.value)}
-          placeholder={showAll ? "Search all courses by code, name or lecturer" : "Search your programme's courses"}
-          className="w-full rounded-3xl border-2 border-primary/20 bg-white py-2 pl-11 pr-4 focus:border-primary focus:outline-none"
+          onKeyDown={(e) => { if (e.key === "Escape") setQuery("") }}
+          placeholder={showAll ? "Search by code, name or lecturer" : "Search your programme's courses"}
+          className="field-input pr-10 pl-10 [&::-webkit-search-cancel-button]:hidden"
         />
+        {query && (
+          <button
+            type="button"
+            onClick={() => setQuery("")}
+            aria-label="Clear search"
+            className="absolute top-1/2 right-2 grid h-8 w-8 -translate-y-1/2 place-items-center rounded-full text-primary/45 hover:bg-primary/5 hover:text-primary"
+          >
+            <X size={16} />
+          </button>
+        )}
       </div>
 
       {!showAll && !hasProgramList ? (
-        <div className="mt-10 rounded-3xl border-2 border-dashed border-primary/15 p-6 text-center text-sm text-primary/70">
+        <div className="card mt-8 px-6 py-10 text-center text-sm text-primary/65">
           <p>
             We haven't added the course list for{" "}
             <span className="font-semibold">{program || "your programme"}{yearGroup ? `, Year ${yearGroup}` : ""}</span> yet.
@@ -240,9 +274,12 @@ function Courses() {
         </p>
       ) : (
         visibleGroups.map((group) => (
-          <section key={group.title ?? "all"} className="mt-6">
+          <section key={group.title ?? "all"} className="mt-7">
             {group.title && (
-              <h2 className="mb-3 text-xs font-bold uppercase tracking-wider text-primary/50">{group.title}</h2>
+              <h2 className="eyebrow mb-3 flex items-center gap-2 text-primary/45">
+                {group.title}
+                <span className="rounded-full bg-primary/[0.06] px-1.5 py-px text-[10px] tabular-nums">{group.items.length}</span>
+              </h2>
             )}
             <div className="grid gap-3 sm:grid-cols-2">
               {group.items.map((course) => (
@@ -259,17 +296,27 @@ function Courses() {
       )}
 
       {/* Save bar: sits above the phone tab bar, at the bottom on desktop */}
-      <div className="fixed inset-x-0 bottom-16 z-30 border-t border-primary/10 bg-cream/95 px-4 py-3 backdrop-blur md:bottom-0">
-        <div className="mx-auto flex max-w-5xl items-center justify-between gap-3">
-          <span className="text-sm text-primary/70">{selected.size} selected</span>
-          {error && <span className="text-sm text-red-600">{error}</span>}
-          <button
-            onClick={handleSave}
-            disabled={saving || selected.size === 0}
-            className="rounded-full bg-primary px-6 py-2.5 text-sm font-semibold text-white hover:bg-primary-hover disabled:opacity-50"
-          >
-            {saving ? "Saving…" : "Save & open my feed"}
-          </button>
+      {/* Save bar: floats above the phone tab bar, at the bottom on desktop.
+          The phone tab bar is 4rem tall plus the iPhone home-bar space. */}
+      <div className="fixed inset-x-0 bottom-[calc(4.25rem+env(safe-area-inset-bottom))] z-30 px-3 md:bottom-4">
+        <div className="mx-auto max-w-3xl">
+          {error && <div className="mb-2"><FormError>{error}</FormError></div>}
+          <div className="flex items-center justify-between gap-3 rounded-full border border-primary/8 bg-white/95 py-2 pr-2 pl-5 shadow-[var(--shadow-pop)] backdrop-blur">
+            <span className="min-w-0 text-sm">
+              <span className="font-bold tabular-nums">{selected.size}</span>
+              <span className="text-primary/55"> selected</span>
+              {changes > 0 && saved.size > 0 && (
+                <span className="hidden text-primary/45 sm:inline"> · {changes} unsaved {changes === 1 ? "change" : "changes"}</span>
+              )}
+            </span>
+            <button
+              onClick={handleSave}
+              disabled={saving || selected.size === 0}
+              className="btn btn-primary"
+            >
+              {saving ? <><span className="spinner" aria-hidden="true" /> Saving…</> : "Save & open feed"}
+            </button>
+          </div>
         </div>
       </div>
     </div>
@@ -281,21 +328,27 @@ function CourseCard({ course, on, onToggle }: { course: CourseItem; on: boolean;
     <button
       type="button"
       onClick={onToggle}
-      className={`flex items-start justify-between gap-3 rounded-3xl border-2 bg-white p-4 text-left transition-colors ${
-        on ? "border-accent bg-accent-soft" : "border-primary/10 hover:border-primary/30"
+      role="checkbox"
+      aria-checked={on}
+      className={`flex items-start justify-between gap-3 rounded-[1.125rem] border p-4 text-left transition-all duration-150 active:scale-[0.99] ${
+        on
+          ? "border-primary/70 bg-white shadow-[0_0_0_3px_rgb(30_27_75/0.07),var(--shadow-card)]"
+          : "border-primary/10 bg-white/70 hover:border-primary/25 hover:bg-white"
       }`}
     >
-      <div>
-        <p className="text-xs font-bold uppercase tracking-wider text-accent">{course.code}</p>
-        <p className="mt-1 font-semibold">{course.name}</p>
-        {course.lecturer && <p className="mt-1 text-sm text-primary/60">{course.lecturer}</p>}
+      <div className="min-w-0">
+        <p className="eyebrow text-amber-700">{course.code}</p>
+        <p className="mt-1 leading-snug font-semibold">{course.name}</p>
+        {course.lecturer && <p className="mt-1 truncate text-sm text-primary/55">{course.lecturer}</p>}
       </div>
+      {/* A checkbox drawn to match: fills navy with a tick when picked. */}
       <span
-        className={`grid h-6 w-6 shrink-0 place-items-center rounded-full border-2 ${
-          on ? "border-primary bg-primary text-white" : "border-primary/20"
+        aria-hidden="true"
+        className={`grid h-[22px] w-[22px] shrink-0 place-items-center rounded-md border-[1.5px] transition-colors duration-150 ${
+          on ? "border-primary bg-primary text-white" : "border-primary/25 bg-white"
         }`}
       >
-        {on && <Check size={14} />}
+        {on && <Check size={14} strokeWidth={3} className="fade-in" />}
       </span>
     </button>
   )

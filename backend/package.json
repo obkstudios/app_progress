@@ -1,0 +1,13 @@
+{
+  "name": "lectify-backend",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "engines": { "node": ">=24" },
+  "scripts": {
+    "start": "node --env-file=.env src/server.ts",
+    "transcribe-local": "node --env-file=.env src/cli/transcribe-local.ts",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test src/**/*.test.ts"
+  }
+}

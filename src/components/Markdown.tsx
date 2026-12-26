@@ -3,9 +3,12 @@ import rehypeKatex from "rehype-katex"
 import remarkGfm from "remark-gfm"
 import remarkMath from "remark-math"
 import "katex/dist/katex.min.css"
+import Callout from "./Callout"
+import Visual from "./visuals/Visual"
 
 // Turns markdown text into formatted notes: **bold**, lists, | tables |,
-// and LaTeX maths ($inline$ or $$on its own line$$).
+// and LaTeX maths ($inline$ or $on its own line$). A ~~~visual block
+// becomes an animation (components/visuals, lib/visuals.ts).
 //
 // Safe for text we didn't write: react-markdown never runs HTML found in the
 // text, and it removes dangerous links such as javascript:...
@@ -16,6 +19,18 @@ const components: Components = {
   a: ({ href, children }) => <a href={href} target="_blank" rel="noopener noreferrer">{children}</a>,
   // Wide tables scroll sideways by themselves instead of stretching the page.
   table: ({ children }) => <div className="overflow-x-auto"><table>{children}</table></div>,
+  // "> **Pause and think.** …" and other labelled quotes become styled boxes.
+  blockquote: ({ node, children }) => <Callout node={node}>{children}</Callout>,
+  // A code block marked "visual" holds an animation's JSON: draw it instead.
+  pre: ({ node, children }) => {
+    const code = node?.children[0]
+    const classes = code?.type === "element" ? code.properties.className : undefined
+    if (code?.type === "element" && Array.isArray(classes) && classes.includes("language-visual")) {
+      const source = code.children.map((child) => (child.type === "text" ? child.value : "")).join("")
+      return <Visual source={source} />
+    }
+    return <pre>{children}</pre>
+  },
 }
 // For one-line text inside buttons and lists, where a paragraph isn't allowed.
 const inlineComponents: Components = { ...components, p: ({ children }) => <>{children}</> }

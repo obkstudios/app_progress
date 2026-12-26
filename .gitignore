@@ -29,3 +29,7 @@ dist-ssr
 .env
 .env.*
 !.env.example
+
+# Real lecture recordings, transcripts and slides used for testing.
+# They belong to the lecturer, so they never go to GitHub.
+samples/

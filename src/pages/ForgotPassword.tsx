@@ -1,7 +1,10 @@
 import { useState, type SubmitEvent } from "react"
 import { Link, useLocation } from "react-router-dom"
-import { MailCheck } from "lucide-react"
+import { ArrowLeft, MailCheck } from "lucide-react"
 import { supabase } from "../lib/supabase"
+import AuthShell from "../components/AuthShell"
+import { Field, FormError, SubmitButton } from "../components/Field"
+import { useDocumentTitle } from "../hooks/useDocumentTitle"
 
 // Step 1 of resetting a password: ask for the email and send a reset link.
 // The link opens /reset-password (ResetPassword.tsx), which is step 2.
@@ -12,6 +15,7 @@ function ForgotPassword() {
   const [sending, setSending] = useState(false)
   const [sent, setSent] = useState(false)
   const [errorMessage, setErrorMessage] = useState("")
+  useDocumentTitle("Reset password")
 
   async function handleSubmit(e: SubmitEvent<HTMLFormElement>) {
     e.preventDefault()
@@ -36,57 +40,56 @@ function ForgotPassword() {
     setSent(true)
   }
 
+  if (sent) {
+    return (
+      <AuthShell
+        title="Check your email"
+        subtitle={
+          // "If an account exists": we never reveal who has an account.
+          <>
+            If an account exists for <span className="font-semibold break-all text-primary">{email}</span>, a reset link is on
+            its way. It can take a minute, and sometimes lands in spam.
+          </>
+        }
+        footer={<Link to="/login" className="font-semibold text-primary underline-offset-4 hover:underline">Back to log in</Link>}
+      >
+        <span className="mb-6 grid h-14 w-14 place-items-center rounded-2xl bg-success-soft text-success ring-1 ring-green-600/15">
+          <MailCheck size={28} />
+        </span>
+        <button onClick={() => setSent(false)} className="btn btn-outline btn-block">Use a different email</button>
+      </AuthShell>
+    )
+  }
+
   return (
-    <div className="flex min-h-screen items-center justify-center bg-cream px-4">
-      <div className="w-full max-w-md rounded-3xl border border-primary/10 bg-white p-8 shadow-sm">
-        {sent ? (
-          <div className="text-center">
-            <div className="mx-auto mb-6 grid h-20 w-20 place-items-center rounded-full bg-green-50">
-              <MailCheck size={40} className="text-green-600" />
-            </div>
-            <h1 className="text-2xl font-bold">Check your email</h1>
-            {/* "If an account exists": we never reveal who has an account. */}
-            <p className="mt-3 text-gray-600">
-              If an account exists for <span className="font-semibold break-all text-primary">{email}</span>, a reset link is on
-              its way. Check your spam folder too.
-            </p>
-            <button onClick={() => setSent(false)} className="mt-6 text-sm font-semibold underline underline-offset-4 hover:text-accent">
-              Use a different email
-            </button>
-          </div>
-        ) : (
-          <form onSubmit={handleSubmit}>
-            <h1 className="text-2xl font-bold">Reset your password</h1>
-            <p className="mt-1 text-gray-600">We'll send a reset link to your email.</p>
-
-            <label className="mt-6 block text-lg font-semibold" htmlFor="email">Email</label>
-            <input
-              type="email"
-              id="email"
-              autoComplete="email"
-              className="w-full rounded-3xl border-2 border-primary/50 px-4 py-2"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              placeholder="example@gmail.com"
-              required
-            />
-            {errorMessage && <p role="alert" className="mt-3 text-sm text-red-600">{errorMessage}</p>}
-
-            <button
-              type="submit"
-              disabled={sending}
-              className="mt-6 w-full rounded-3xl bg-accent px-4 py-2 text-lg font-semibold text-primary hover:bg-accent-hover disabled:opacity-60"
-            >
-              {sending ? "Sending…" : "Send reset link"}
-            </button>
-          </form>
-        )}
-
-        <p className="mt-6 text-center text-sm">
-          <Link to="/login" className="font-semibold underline-offset-4 hover:text-accent hover:underline">Back to log in</Link>
-        </p>
-      </div>
-    </div>
+    <AuthShell
+      title="Reset your password"
+      subtitle="Enter the email you signed up with and we'll send you a link to choose a new password."
+      footer={
+        <Link to="/login" className="inline-flex items-center gap-1.5 font-semibold text-primary underline-offset-4 hover:underline">
+          <ArrowLeft size={15} /> Back to log in
+        </Link>
+      }
+    >
+      <form onSubmit={handleSubmit} className="space-y-5">
+        <Field
+          label="Email"
+          type="email"
+          name="email"
+          autoComplete="email"
+          inputMode="email"
+          autoCapitalize="none"
+          spellCheck={false}
+          value={email}
+          onChange={(e) => setEmail(e.target.value)}
+          placeholder="you@st.knust.edu.gh"
+          aria-invalid={errorMessage ? true : undefined}
+          required
+        />
+        {errorMessage && <FormError>{errorMessage}</FormError>}
+        <SubmitButton busy={sending} busyLabel="Sending…">Send reset link</SubmitButton>
+      </form>
+    </AuthShell>
   )
 }
 
