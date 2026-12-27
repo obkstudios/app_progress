@@ -32,6 +32,31 @@ export function splitSections(markdown: string): NoteSection[] {
   return sections
 }
 
+// The "### " subheadings of one part, for the "In this part" list.
+export function subheadings(markdown: string): string[] {
+  const found: string[] = []
+  let inCode = false
+  for (const line of markdown.split("\n")) {
+    const trimmed = line.trimStart()
+    if (trimmed.startsWith("```") || trimmed.startsWith("~~~")) inCode = !inCode
+    if (!inCode && line.startsWith("### ")) found.push(line.slice(4).trim())
+  }
+  return found
+}
+
+// A part's markdown without its own "## " heading line (the topic page
+// shows that heading itself, larger).
+export function withoutHeading(markdown: string): string {
+  return markdown.startsWith("## ") ? markdown.slice(markdown.indexOf("\n") + 1 || markdown.length) : markdown
+}
+
+// The id a heading gets on the page: "Ethics: the study" -> "h-ethics-the-study".
+// Markdown and the "In this part" list both use this, so they always match.
+export function headingId(text: string): string {
+  const plain = text.replace(/[*_`$\\]/g, "")
+  return "h-" + plain.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 60)
+}
+
 // Rough reading time for one part: about 200 words a minute, at least 1.
 // Formulas are counted as words too, which is fair: they take time to read.
 // A visual's JSON isn't read, so it counts as a flat 60 words (about 20 s).

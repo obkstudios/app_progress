@@ -87,6 +87,20 @@ export type Recording = {
   created_at: string
 }
 
+// An extra file (textbook chapter, handout) uploaded with a recording for
+// the AI pipeline. Not the same as "Your materials" on the course page,
+// which never leave the student's device.
+export type RecordingMaterial = {
+  id: string
+  university_id: string
+  recording_id: string
+  file_path: string // inside the "materials" storage bucket
+  file_name: string
+  mime_type: "application/pdf" | "text/plain" | "text/markdown"
+  size_bytes: number | null
+  created_at: string
+}
+
 // One major section of a lecture.
 export type Topic = {
   id: string
@@ -123,6 +137,7 @@ export type Quiz = {
   kind: QuizKind
   after_section: number | null
   after_part: number | null // mini quizzes only: show after this part of the topic
+  after_heading: string | null // mini quizzes only: show inside the notes, after this heading
   quiz_order: number
   created_at: string
 }
@@ -195,6 +210,11 @@ export type Database = {
         [ForeignKey<"course_id", "courses">, ForeignKey<"contributor_id", "profiles">]
       >
       // university_id is filled in by database triggers on the tables below,
+      recording_materials: Table<
+        RecordingMaterial,
+        "recording_id" | "file_path" | "file_name" | "mime_type",
+        [ForeignKey<"recording_id", "recordings">]
+      >
       // so it isn't in the "must provide" list.
       topics: Table<
         Topic,

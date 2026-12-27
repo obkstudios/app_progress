@@ -31,7 +31,10 @@ minutes to read.
   said". No fake dialogue ("Yes, you're right!").
 - Maths uses KaTeX: `$...$` inline, `$$...$$` on its own line. Every formula
   must render (the browser test checks for `.katex-error`).
-- Slide references go in brackets at the end of the sentence: `(slide 42)`.
+- **Never mention the slides** in anything students read: no `(slide 42)`, no
+  "the slides say", no "from slide 6", in the notes, takeaways, action items
+  or quiz feedback. Present the content as the lecture's own. Slide numbers
+  may still go in `slide_refs` and in verify notes, which students never see.
 - Worked examples use a `### Example: …` heading. Show every step and the units.
 - **Material not taught in the lecture** is a blockquote that starts exactly like this:
 
@@ -43,8 +46,8 @@ minutes to read.
 
   A source is written only if a real search tool returned it. Otherwise
   write `*Source: not checked.*` and add a `check_fact` verify item.
-- Slides the lecturer skipped are not presented as taught. Say once, at
-  the end of the last topic, which slides were not covered.
+- Slides the lecturer skipped are not presented as taught. List them in a
+  verify item for the contributor, not in the notes.
 - Short paragraphs (2–4 sentences) and lists: students read on phones.
 
 ### Boxes (`src/components/Callout.tsx`)

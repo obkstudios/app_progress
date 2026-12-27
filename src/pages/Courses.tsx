@@ -176,7 +176,7 @@ function Courses() {
 
   if (loadFailed) {
     return (
-      <div className="card mt-2 px-6 py-12 text-center">
+      <div className="paper mt-2 px-6 py-12 text-center">
         <span className="mx-auto grid h-12 w-12 place-items-center rounded-2xl bg-accent-soft text-amber-700"><CloudOff size={22} /></span>
         <h1 className="mt-4 text-lg font-bold">We couldn't load the courses</h1>
         <p className="mx-auto mt-1 max-w-sm text-sm text-primary/60">Check your connection, then try again.</p>
@@ -196,7 +196,7 @@ function Courses() {
 
   return (
     <div className="page-in pt-2 pb-24">
-      <h1 className="text-[1.75rem] leading-tight font-extrabold sm:text-3xl">
+      <h1 className="text-[1.875rem] leading-[1.1] font-bold tracking-[-0.03em] sm:text-[2.5rem]">
         {isWelcome ? "Welcome! Which courses are you taking?" : "My courses"}
       </h1>
       <p className="mt-2 max-w-xl text-[0.9375rem] leading-relaxed text-primary/60">
@@ -247,7 +247,7 @@ function Courses() {
       </div>
 
       {!showAll && !hasProgramList ? (
-        <div className="card mt-8 px-6 py-10 text-center text-sm text-primary/65">
+        <div className="paper mt-8 px-6 py-10 text-center text-sm text-primary/65">
           <p>
             We haven't added the course list for{" "}
             <span className="font-semibold">{program || "your programme"}{yearGroup ? `, Year ${yearGroup}` : ""}</span> yet.
@@ -276,7 +276,7 @@ function Courses() {
         visibleGroups.map((group) => (
           <section key={group.title ?? "all"} className="mt-7">
             {group.title && (
-              <h2 className="eyebrow mb-3 flex items-center gap-2 text-primary/45">
+              <h2 className="mb-3 flex items-center gap-2 text-[0.6875rem] font-semibold tracking-[0.12em] text-primary/45 uppercase">
                 {group.title}
                 <span className="rounded-full bg-primary/[0.06] px-1.5 py-px text-[10px] tabular-nums">{group.items.length}</span>
               </h2>
@@ -295,7 +295,6 @@ function Courses() {
         ))
       )}
 
-      {/* Save bar: sits above the phone tab bar, at the bottom on desktop */}
       {/* Save bar: floats above the phone tab bar, at the bottom on desktop.
           The phone tab bar is 4rem tall plus the iPhone home-bar space. */}
       <div className="fixed inset-x-0 bottom-[calc(4.25rem+env(safe-area-inset-bottom))] z-30 px-3 md:bottom-4">
@@ -330,15 +329,15 @@ function CourseCard({ course, on, onToggle }: { course: CourseItem; on: boolean;
       onClick={onToggle}
       role="checkbox"
       aria-checked={on}
-      className={`flex items-start justify-between gap-3 rounded-[1.125rem] border p-4 text-left transition-all duration-150 active:scale-[0.99] ${
+      className={`flex items-start justify-between gap-3 rounded-2xl border p-4 text-left sm:p-5 transition-all duration-150 active:scale-[0.99] ${
         on
           ? "border-primary/70 bg-white shadow-[0_0_0_3px_rgb(30_27_75/0.07),var(--shadow-card)]"
           : "border-primary/10 bg-white/70 hover:border-primary/25 hover:bg-white"
       }`}
     >
       <div className="min-w-0">
-        <p className="eyebrow text-amber-700">{course.code}</p>
-        <p className="mt-1 leading-snug font-semibold">{course.name}</p>
+        <p className="text-[0.6875rem] font-semibold tracking-[0.12em] text-amber-700 uppercase">{course.code}</p>
+        <p className="mt-1.5 leading-snug font-semibold tracking-[-0.01em]">{course.name}</p>
         {course.lecturer && <p className="mt-1 truncate text-sm text-primary/55">{course.lecturer}</p>}
       </div>
       {/* A checkbox drawn to match: fills navy with a tick when picked. */}

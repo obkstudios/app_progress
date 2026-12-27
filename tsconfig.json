@@ -12,6 +12,8 @@
     "skipLibCheck": true,
     "verbatimModuleSyntax": true,
     "moduleDetection": "force",
+    // Lets the sample quizzes be imported from a .json file (src/mocks).
+    "resolveJsonModule": true,
 
     // "strict" makes TypeScript complain when a value might be null.
     "strict": true,

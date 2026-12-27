@@ -1,0 +1,1109 @@
+{
+  "topic_title": "Morals, ethics, policies and laws",
+  "quick_checks": [
+    {
+      "after_heading": "1. Morals: what you personally believe is right or wrong",
+      "questions": [
+        {
+          "question": "A student refuses to help alter a classmate's results because their conscience tells them it is wrong. Which source of obligation is most directly involved?",
+          "options": {
+            "A": "A professional code",
+            "B": "A personal moral belief",
+            "C": "An organisational policy",
+            "D": "A rule enforced by the state"
+          },
+          "correct": "B",
+          "explanations": {
+            "A": "This confuses personal conscience with standards established by a profession.",
+            "B": "Correct. The student is acting from a personal judgement about right and wrong.",
+            "C": "This mistakes an individual's conviction for a rule established by an organisation.",
+            "D": "This assumes a legal requirement is involved, but no law is mentioned."
+          }
+        },
+        {
+          "question": "A computing student argues that ethics is unnecessary because everyone already has a conscience. What is the main weakness in this argument?",
+          "options": {
+            "A": "It assumes personal beliefs always agree across people",
+            "B": "It assumes laws are based only on technical knowledge",
+            "C": "It treats professional codes as private opinions",
+            "D": "It assumes policies can replace every moral judgement"
+          },
+          "correct": "A",
+          "explanations": {
+            "A": "Correct. People can hold different moral beliefs, so careful ethical reasoning is needed to examine disagreements.",
+            "B": "This introduces an unrelated claim; the issue is the assumption that conscience alone is enough.",
+            "C": "This confuses professional standards with personal opinions and does not address the argument.",
+            "D": "This mistakes organisational policies for a complete substitute for moral reasoning."
+          }
+        },
+        {
+          "question": "A developer is asked to build a feature that could affect thousands of users, but no law clearly addresses the situation. Why is ethical study still important?",
+          "options": {
+            "A": "It allows the developer to ignore existing laws",
+            "B": "It guarantees that every user will agree",
+            "C": "It helps reason through choices the law has not settled",
+            "D": "It turns the developer's personal preference into a legal rule"
+          },
+          "correct": "C",
+          "explanations": {
+            "A": "This mistakes ethical reasoning for permission to disregard legal obligations.",
+            "B": "Ethical reasoning cannot guarantee agreement; it supports justified judgement.",
+            "C": "Correct. Computing decisions can raise moral questions that existing law has not yet settled.",
+            "D": "This confuses personal preference with the authority required to create law."
+          }
+        },
+        {
+          "question": "In a Kumasi hostel, one student plays music at a time another student's faith keeps for quiet prayer. Each thinks the other is being unreasonable. What best explains the conflict?",
+          "options": {
+            "A": "One student has broken a law of Ghana",
+            "B": "The hostel has failed to publish a policy",
+            "C": "One of them must lack any moral beliefs",
+            "D": "They judge it by different personal beliefs"
+          },
+          "correct": "D",
+          "explanations": {
+            "A": "This assumes a legal rule is involved. Nothing here is enforced by the state; the clash is between personal beliefs.",
+            "B": "This jumps to organisational rules. The conflict comes from what each student personally believes, not from a missing policy.",
+            "C": "This assumes disagreement means one side has no morals. Both are acting on beliefs they hold sincerely.",
+            "D": "Correct. Each student judges the same action by their own upbringing and faith, so they reach different conclusions."
+          }
+        },
+        {
+          "question": "A student believes a classmate who skips worship is behaving badly. Before judging, what should the student do?",
+          "options": {
+            "A": "Report the classmate to the university",
+            "B": "Remember the classmate may hold other beliefs",
+            "C": "Assume their own beliefs apply to everyone",
+            "D": "Ask the class to vote on who is right"
+          },
+          "correct": "B",
+          "explanations": {
+            "A": "This treats a personal disagreement as rule-breaking. No university rule is involved, only different beliefs.",
+            "B": "Correct. Morals come from upbringing, religion and culture, so the classmate may simply hold different beliefs.",
+            "C": "This is the mistake of judging others only by your own moral standards, which others may not share.",
+            "D": "A vote shows what is popular, not whether a personal belief is right; morals are individual."
+          }
+        }
+      ]
+    },
+    {
+      "after_heading": "2. Ethics: examining morality and establishing shared standards",
+      "questions": [
+        {
+          "question": "Two programmers disagree about whether collecting users' location data is acceptable. What does ethical examination require them to do?",
+          "options": {
+            "A": "Accept whichever opinion is more popular",
+            "B": "Allow the more senior programmer to decide",
+            "C": "Examine the beliefs and reasons behind their positions",
+            "D": "Treat the disagreement as a matter for the police"
+          },
+          "correct": "C",
+          "explanations": {
+            "A": "This mistakes popularity for sound reasoning; ethical examination asks for reasons.",
+            "B": "This confuses authority at work with a justified ethical conclusion.",
+            "C": "Correct. Ethics examines moral beliefs and behaviour through rational consideration.",
+            "D": "This assumes every moral disagreement is a legal dispute."
+          }
+        },
+        {
+          "question": "A company expects its employees to protect confidential information even when no manager is watching. What does this best illustrate?",
+          "options": {
+            "A": "Ethics can guide conduct within a group",
+            "B": "Law is the only source of responsible behaviour",
+            "C": "Personal morals must be identical among employees",
+            "D": "Professional conduct applies only during supervision"
+          },
+          "correct": "A",
+          "explanations": {
+            "A": "Correct. Shared ethical standards can guide how members of a group behave.",
+            "B": "This overlooks moral and ethical obligations that exist beyond legal enforcement.",
+            "C": "This assumes shared conduct requires everyone to hold identical private beliefs.",
+            "D": "This wrongly limits professional responsibility to periods of direct supervision."
+          }
+        },
+        {
+          "question": "A defence lawyer believes an accused person committed a serious crime but still provides a proper defence. Which idea does this example illustrate?",
+          "options": {
+            "A": "Personal belief always overrides professional responsibility",
+            "B": "Ethical duties can require conduct despite personal moral disagreement",
+            "C": "A professional must approve of every client's actions",
+            "D": "Legal rules remove the need for ethical judgement"
+          },
+          "correct": "B",
+          "explanations": {
+            "A": "This reverses the point; personal belief does not automatically cancel professional duty.",
+            "B": "Correct. Professional ethical standards can require a person to fulfil a role despite private disagreement.",
+            "C": "This confuses defending a client with approving of the client's alleged conduct.",
+            "D": "This wrongly treats law as a replacement for all ethical reasoning."
+          }
+        },
+        {
+          "question": "Which statement is a moral claim about a person's character rather than a judgement about an action?",
+          "options": {
+            "A": "Changing a record without permission is wrong",
+            "B": "Sharing a password violates the rule",
+            "C": "Unauthorised access can attract a penalty",
+            "D": "A dishonest person lacks integrity"
+          },
+          "correct": "D",
+          "explanations": {
+            "A": "This judges a particular action, not a lasting character trait.",
+            "B": "This refers to a rule being broken rather than judging someone's character.",
+            "C": "This describes a possible legal consequence, not a character judgement.",
+            "D": "Correct. The statement evaluates a person's character by describing dishonesty and lack of integrity."
+          }
+        },
+        {
+          "question": "A software team creates shared standards for handling user data after discussing privacy, fairness and possible harm. What makes this an ethical process?",
+          "options": {
+            "A": "The team has replaced all personal moral beliefs",
+            "B": "The standards are automatically laws",
+            "C": "The team has examined moral issues and developed shared guidance",
+            "D": "The standards are valid only when every employee agrees privately"
+          },
+          "correct": "C",
+          "explanations": {
+            "A": "This wrongly suggests shared standards erase individual conscience.",
+            "B": "This confuses organisational or group standards with government-backed law.",
+            "C": "Correct. The team has reasoned about moral questions and established guidance for group conduct.",
+            "D": "This makes private agreement an absolute condition rather than recognising shared ethical standards."
+          }
+        }
+      ]
+    },
+    {
+      "after_heading": "Free moral agents",
+      "questions": [
+        {
+          "question": "A developer understands the consequences of a decision and freely chooses to expose customers' private information. Why can the developer be held morally responsible?",
+          "options": {
+            "A": "The developer belongs to a professional organisation",
+            "B": "The developer's employer created the software",
+            "C": "The developer is capable of choosing and is accountable for the choice",
+            "D": "Every decision made by a developer is automatically illegal"
+          },
+          "correct": "C",
+          "explanations": {
+            "A": "This confuses professional membership with the ability to make responsible choices.",
+            "B": "This shifts responsibility entirely to the employer and ignores the developer's agency.",
+            "C": "Correct. A free moral agent can make choices and be held responsible for them.",
+            "D": "This wrongly treats every developer decision as a legal offence."
+          }
+        },
+        {
+          "question": "A manager's personal belief influences a company's data-handling standards. What is the key concern when this happens?",
+          "options": {
+            "A": "A private belief may become a rule without being examined",
+            "B": "The company has automatically broken a law",
+            "C": "Employees have lost their ability to make moral choices",
+            "D": "Professional codes can no longer guide the organisation"
+          },
+          "correct": "A",
+          "explanations": {
+            "A": "Correct. Personal morals can shape organisational ethics, but they should not be imposed without reasoned examination.",
+            "B": "This assumes illegality without evidence; the concern is how a private belief becomes a workplace standard.",
+            "C": "This confuses organisational influence with the loss of individual moral agency.",
+            "D": "This wrongly assumes personal influence makes professional standards irrelevant."
+          }
+        },
+        {
+          "question": "A Ghanaian software company serves customers from several religious and cultural backgrounds. A manager wants every employee to follow the manager's own religious view. What is the strongest objection?",
+          "options": {
+            "A": "Religious beliefs cannot influence anyone's moral judgement",
+            "B": "A manager's private belief is not automatically a fair shared workplace standard",
+            "C": "Workplace standards must always reject every personal conviction",
+            "D": "Employees should follow only rules that carry prison sentences"
+          },
+          "correct": "B",
+          "explanations": {
+            "A": "This wrongly denies that personal beliefs can shape moral judgement.",
+            "B": "Correct. A diverse workplace needs standards that can be justified beyond one manager's private convictions.",
+            "C": "This overcorrects; personal morals may inform ethical discussion without being imposed automatically.",
+            "D": "This reduces workplace responsibility to criminal law and ignores other obligations."
+          }
+        },
+        {
+          "question": "Which situation best demonstrates the danger of importing personal morals into professional practice?",
+          "options": {
+            "A": "A developer follows an agreed security procedure",
+            "B": "A team reviews its privacy policy after a change in technology",
+            "C": "An engineer reports a system fault through the proper channel",
+            "D": "An employee refuses a service over a private belief"
+          },
+          "correct": "D",
+          "explanations": {
+            "A": "This describes following an agreed professional process, not imposing private beliefs.",
+            "B": "This describes responsible policy review rather than personal moral interference.",
+            "C": "This is an example of responsible professional conduct, not the danger in question.",
+            "D": "Correct. The employee is allowing a private conviction to determine professional treatment without a relevant shared standard."
+          }
+        },
+        {
+          "question": "A student says that being a free moral agent means a person can do anything without criticism. What is the mistake?",
+          "options": {
+            "A": "It confuses freedom to choose with freedom from responsibility",
+            "B": "It confuses legal authority with professional membership",
+            "C": "It assumes every personal belief is a shared ethical rule",
+            "D": "It treats moral judgement as a technical skill"
+          },
+          "correct": "A",
+          "explanations": {
+            "A": "Correct. Moral agency involves choice, but it also makes a person accountable for that choice.",
+            "B": "This introduces unrelated concepts and does not explain the meaning of moral agency.",
+            "C": "This concerns workplace standards rather than the responsibility attached to free choice.",
+            "D": "This confuses moral reasoning with technical ability."
+          }
+        }
+      ]
+    },
+    {
+      "after_heading": "The distinction between organisational ethics and personal morals",
+      "questions": [
+        {
+          "question": "A computing association expects its members to protect public safety, while an engineer personally believes a different action is acceptable. Which distinction matters most?",
+          "options": {
+            "A": "Personal morals are enforced by courts, while professional codes are private",
+            "B": "Professional standards guide members of a profession, while morals concern personal beliefs",
+            "C": "Professional standards apply to everyone, while morals apply only to students",
+            "D": "Personal morals are written policies, while professional codes are laws"
+          },
+          "correct": "B",
+          "explanations": {
+            "A": "This reverses the sources of these obligations; courts enforce laws, not private morals.",
+            "B": "Correct. Professional conduct comes from standards set by a profession, whereas morals concern personal right and wrong.",
+            "C": "This wrongly restricts morals to students and expands professional codes to everyone.",
+            "D": "This confuses personal beliefs, organisational policies and legally enforceable rules."
+          }
+        },
+        {
+          "question": "A software engineer belongs to two professional bodies whose codes place different emphasis on particular duties. What should the engineer recognise?",
+          "options": {
+            "A": "One code must be a law and the other a personal belief",
+            "B": "Professional groups can establish different standards for their members",
+            "C": "Professional codes are identical across every computing organisation",
+            "D": "Membership removes the need for individual moral judgement"
+          },
+          "correct": "B",
+          "explanations": {
+            "A": "This incorrectly changes the source of the codes; both may be professional standards.",
+            "B": "Correct. Different professional bodies can define expectations that reflect their own professional responsibilities.",
+            "C": "This ignores the possibility of differences between professional organisations.",
+            "D": "This wrongly assumes a code eliminates the need for personal ethical judgement."
+          }
+        },
+        {
+          "question": "A developer says a professional code is irrelevant because it does not carry the same penalties as a criminal law. What is the best response?",
+          "options": {
+            "A": "Only criminal rules can guide professional behaviour",
+            "B": "Professional codes are simply suggestions with no purpose",
+            "C": "Professional standards can guide conduct even when they are not criminal laws",
+            "D": "A professional code becomes a personal moral belief once published"
+          },
+          "correct": "C",
+          "explanations": {
+            "A": "This wrongly treats legal enforcement as the only source of responsible conduct.",
+            "B": "This dismisses the role of professional standards in setting expectations for practitioners.",
+            "C": "Correct. Professional conduct is a distinct obligation and does not need to be a criminal law to guide behaviour.",
+            "D": "This confuses the publication of a professional standard with an individual's private conscience."
+          }
+        },
+        {
+          "question": "A company creates a code for employees who manage customer databases. What would make this organisational rather than professional conduct?",
+          "options": {
+            "A": "It is a set of expectations the company made for itself",
+            "B": "It is a rule established by a recognised professional association",
+            "C": "It is a personal belief held by each database administrator",
+            "D": "It is a requirement imposed by a court"
+          },
+          "correct": "A",
+          "explanations": {
+            "A": "Correct. An organisation's own standards express how that organisation expects its members to behave.",
+            "B": "This describes a professional code established by a profession.",
+            "C": "This describes personal morals rather than a shared organisational standard.",
+            "D": "This describes a legal requirement backed by judicial authority."
+          }
+        },
+        {
+          "question": "A student claims that a professional code and organisational ethics are interchangeable. Which response is most accurate?",
+          "options": {
+            "A": "Both are personal opinions that cannot guide group behaviour",
+            "B": "Organisational ethics are laws, while professional codes are cultural customs",
+            "C": "Professional codes apply only when an organisation has no policies",
+            "D": "One comes from a profession, while the other reflects standards within an organisation"
+          },
+          "correct": "D",
+          "explanations": {
+            "A": "This ignores the role of both professional and organisational standards in guiding conduct.",
+            "B": "This confuses group ethics with legal rules and cultural practices.",
+            "C": "This invents a condition; professional codes and organisational policies can coexist.",
+            "D": "Correct. Their sources and scope can differ even when their expectations overlap."
+          }
+        }
+      ]
+    },
+    {
+      "after_heading": "Can something be ethical but illegal?",
+      "questions": [
+        {
+          "question": "A person shares information to prevent serious harm, but a law prohibits that disclosure. Which conclusion is possible?",
+          "options": {
+            "A": "The action must be both legal and ethical",
+            "B": "The action may be ethically defensible but still illegal",
+            "C": "The action cannot be judged ethically because a law exists",
+            "D": "The action becomes a professional code once justified"
+          },
+          "correct": "B",
+          "explanations": {
+            "A": "This assumes law and ethics always reach the same conclusion, which is not necessarily true.",
+            "B": "Correct. Ethical judgement and legal status are distinct, so they can sometimes conflict.",
+            "C": "This wrongly treats the existence of a law as the end of ethical examination.",
+            "D": "This confuses an individual's decision with a standard established by a profession."
+          }
+        },
+        {
+          "question": "A company follows a law that permits a data practice, but customers are not told how their information is used. What does this demonstrate?",
+          "options": {
+            "A": "Legal permission automatically proves ethical acceptability",
+            "B": "A practice cannot be unethical if it is common",
+            "C": "A practice can be legal while still raising ethical concerns",
+            "D": "Ethical concerns apply only when a law is broken"
+          },
+          "correct": "C",
+          "explanations": {
+            "A": "This confuses legal permission with moral justification; the two are not identical.",
+            "B": "This mistakes popularity or common practice for an ethical justification.",
+            "C": "Correct. A lawful action may still deserve ethical criticism because of its effects on people.",
+            "D": "This wrongly limits ethical evaluation to conduct that violates the law."
+          }
+        },
+        {
+          "question": "Which institution is most directly responsible for deciding whether a person has violated a law in a criminal case?",
+          "options": {
+            "A": "A professional association",
+            "B": "A private company's management team",
+            "C": "A group of customers",
+            "D": "A court"
+          },
+          "correct": "D",
+          "explanations": {
+            "A": "This confuses professional discipline with the authority to determine criminal liability.",
+            "B": "A company may discipline staff, but it does not replace the courts in criminal cases.",
+            "C": "Customers may complain or report conduct, but they do not determine criminal guilt.",
+            "D": "Correct. Courts are among the institutions responsible for interpreting and applying the law."
+          }
+        },
+        {
+          "question": "A student says laws and ethical standards have identical scope in every country. What is the strongest correction?",
+          "options": {
+            "A": "Particular laws can differ between jurisdictions",
+            "B": "Ethics changes only when parliament passes a new law",
+            "C": "Every country enforces the same penalties for the same conduct",
+            "D": "Ethical standards are always narrower than legal rules"
+          },
+          "correct": "A",
+          "explanations": {
+            "A": "Correct. Some moral concerns are widely recognised, while particular laws and their application vary by jurisdiction.",
+            "B": "This wrongly makes ethical standards dependent entirely on legislation.",
+            "C": "This ignores differences between legal systems and their rules.",
+            "D": "This makes an unsupported comparison; ethical and legal scope can differ in several ways."
+          }
+        },
+        {
+          "question": "A worker argues that an action is ethical because it is not prohibited by law. What is the flaw?",
+          "options": {
+            "A": "The worker assumes professional codes are created by courts",
+            "B": "The worker confuses absence of a legal prohibition with ethical approval",
+            "C": "The worker assumes personal morals apply only outside work",
+            "D": "The worker treats every ethical standard as a criminal offence"
+          },
+          "correct": "B",
+          "explanations": {
+            "A": "This introduces a different distinction and does not address the worker's reasoning.",
+            "B": "Correct. Something can be legal without being ethically acceptable or responsible.",
+            "C": "This is an unrelated claim about the scope of personal morals.",
+            "D": "This reverses the problem; ethical criticism does not automatically mean a crime occurred."
+          }
+        }
+      ]
+    },
+    {
+      "after_heading": "How ethics, policy and law relate",
+      "questions": [
+        {
+          "question": "A company publishes a rule explaining which customer information it intends to collect and which it will avoid collecting. What is this rule primarily an example of?",
+          "options": {
+            "A": "A personal moral conviction",
+            "B": "A court judgement",
+            "C": "An organisational policy",
+            "D": "A professional association's code"
+          },
+          "correct": "C",
+          "explanations": {
+            "A": "This confuses an organisation's declared intentions with an individual's private beliefs.",
+            "B": "This assumes a court has issued the rule; no judicial decision is described.",
+            "C": "Correct. Policy states what an organisation or government intends to do and what it does not intend to do.",
+            "D": "This mistakes a company rule for a standard established by a professional body."
+          }
+        },
+        {
+          "question": "A policy permits a company to retain user data for longer than customers consider fair. Which approach best reflects the relationship between policy and ethics?",
+          "options": {
+            "A": "Assume the policy is ethical because management approved it",
+            "B": "Ask whether the policy is morally justified",
+            "C": "Treat the policy as a criminal law",
+            "D": "Ignore ethical concerns once the policy is published"
+          },
+          "correct": "B",
+          "explanations": {
+            "A": "This mistakes organisational approval for a complete ethical justification.",
+            "B": "Correct. A policy can be examined ethically; its existence does not settle whether it is right.",
+            "C": "This confuses an organisational rule with a law backed by governing authority.",
+            "D": "This wrongly treats publication as proof that a policy is ethically sound."
+          }
+        },
+        {
+          "question": "A student claims that law, ethics and policy are three names for the same thing. Which comparison is accurate?",
+          "options": {
+            "A": "Ethics is personal preference, policy is punishment and law is custom",
+            "B": "Law is created by companies, policy by courts and ethics by police",
+            "C": "Policy is always voluntary, while ethics and law are always enforced by courts",
+            "D": "Ethics guides judgement, policy states intent, law carries authority"
+          },
+          "correct": "D",
+          "explanations": {
+            "A": "This gives inaccurate definitions and ignores ethical reasoning and legal authority.",
+            "B": "This reverses the usual sources of these obligations.",
+            "C": "This incorrectly treats every policy as voluntary and every ethical standard as court-enforced.",
+            "D": "Correct. These concepts are related but differ in purpose, source and form of authority."
+          }
+        },
+        {
+          "question": "A company changes its policy after discovering that a practice, although lawful, creates unfair outcomes for users. What best explains the decision?",
+          "options": {
+            "A": "Ethical concerns can change policy even without a law",
+            "B": "A policy can change only after a court orders it",
+            "C": "A lawful practice cannot be reconsidered by management",
+            "D": "The company has turned its policy into a personal moral belief"
+          },
+          "correct": "A",
+          "explanations": {
+            "A": "Correct. Organisations can use ethical reasoning to revise their intentions and practices.",
+            "B": "This wrongly assumes courts are the only source of organisational change.",
+            "C": "This treats legal permission as a reason to avoid ethical review.",
+            "D": "This confuses an organisational decision with an individual's private conviction."
+          }
+        },
+        {
+          "question": "A government introduces a policy describing how it plans to address online fraud, then passes a law that creates enforceable offences. What distinction does this illustrate?",
+          "options": {
+            "A": "A policy and a law have the same legal force",
+            "B": "Ethical standards are created only after laws are passed",
+            "C": "A policy states intentions, while law sets enforceable rules",
+            "D": "A law is simply a personal moral belief written down"
+          },
+          "correct": "C",
+          "explanations": {
+            "A": "This overlooks the difference between an announced policy and legally enforceable rules.",
+            "B": "This wrongly assumes ethical reasoning must follow legislation rather than also informing it.",
+            "C": "Correct. Policy communicates intended action, while law is backed by governing authority and enforcement.",
+            "D": "This confuses private morality with the formal authority behind law."
+          }
+        }
+      ]
+    },
+    {
+      "after_heading": "3. Comprehension: ensuring that people understand the requirements",
+      "questions": [
+        {
+          "question": "A company uploads its data policy to an internal portal, but many employees cannot access the portal. Which enforceability criterion is most directly weak?",
+          "options": {
+            "A": "Dissemination",
+            "B": "Review",
+            "C": "Compliance",
+            "D": "Uniform enforcement"
+          },
+          "correct": "A",
+          "explanations": {
+            "A": "Correct. Dissemination requires the policy to be readily available to the people expected to follow it.",
+            "B": "Review concerns whether the policy is presented in an intelligible form, not whether employees can access it.",
+            "C": "Compliance concerns agreement to follow the policy, which comes after access and understanding.",
+            "D": "Uniform enforcement concerns equal application, not the availability of the document."
+          }
+        },
+        {
+          "question": "A policy is available to all staff, but it uses technical language that many employees cannot understand. What should the organisation improve?",
+          "options": {
+            "A": "Uniform enforcement",
+            "B": "Compliance",
+            "C": "Review",
+            "D": "Dissemination"
+          },
+          "correct": "C",
+          "explanations": {
+            "A": "This concerns equal treatment during enforcement, not the clarity of the policy.",
+            "B": "This concerns employees' agreement to follow the requirements, not how clearly they are written.",
+            "C": "Correct. Review requires the policy to be available in an intelligible form, using suitable language or formats.",
+            "D": "The policy is already available; the problem is whether its wording can be understood."
+          }
+        },
+        {
+          "question": "Employees receive a clear policy and confirm that they have read it. However, they interpret an important requirement differently. What is missing?",
+          "options": {
+            "A": "Dissemination",
+            "B": "Comprehension",
+            "C": "Uniform enforcement",
+            "D": "Compliance"
+          },
+          "correct": "B",
+          "explanations": {
+            "A": "This concerns access to the policy; employees have already received it.",
+            "B": "Correct. Comprehension means employees understand what the policy actually requires.",
+            "C": "This concerns consistent application of rules, not whether employees understand them.",
+            "D": "This concerns agreement to follow the policy, which is different from understanding it."
+          }
+        },
+        {
+          "question": "A company has staff in several regions, including employees who understand information better in different languages. Which action best supports policy review?",
+          "options": {
+            "A": "Punish employees who ask for clarification",
+            "B": "Assume one technical document is suitable for everyone",
+            "C": "Remove detailed requirements from the policy",
+            "D": "Provide intelligible versions in suitable languages or formats"
+          },
+          "correct": "D",
+          "explanations": {
+            "A": "This discourages understanding rather than making the policy clearer.",
+            "B": "This ignores differences in language and accessibility that can prevent understanding.",
+            "C": "This may make the policy less useful and does not solve the clarity problem.",
+            "D": "Correct. Review can involve making the policy intelligible through other languages or accessible formats."
+          }
+        },
+        {
+          "question": "A company distributes a policy, provides a plain-language version and tests employees on its requirements. Which statement best describes the test?",
+          "options": {
+            "A": "It checks whether employees understand the policy",
+            "B": "It proves that every employee agrees with the policy",
+            "C": "It confirms that managers will enforce it equally",
+            "D": "It establishes that the policy is a law"
+          },
+          "correct": "A",
+          "explanations": {
+            "A": "Correct. Quizzes and assessments can help establish whether employees comprehend the requirements.",
+            "B": "Understanding a rule does not necessarily mean agreeing to follow it.",
+            "C": "A comprehension test does not establish whether enforcement will be equal.",
+            "D": "Testing employees does not change an organisational policy into a law."
+          }
+        }
+      ]
+    },
+    {
+      "after_heading": "Why ignorance of policy matters",
+      "questions": [
+        {
+          "question": "Employees understand a company's security policy but refuse to acknowledge that they will follow it. Which criterion is missing?",
+          "options": {
+            "A": "Review",
+            "B": "Dissemination",
+            "C": "Compliance",
+            "D": "Comprehension"
+          },
+          "correct": "C",
+          "explanations": {
+            "A": "This concerns whether the policy is intelligible, not whether employees agree to follow it.",
+            "B": "This concerns access to the policy, which the employees already have.",
+            "C": "Correct. Compliance in this framework involves employees agreeing to follow the policy.",
+            "D": "The employees understand the policy, so comprehension is not the missing criterion."
+          }
+        },
+        {
+          "question": "A company enforces its password policy against junior employees but ignores the same breaches by senior staff. Which requirement has failed?",
+          "options": {
+            "A": "Uniform enforcement",
+            "B": "Review",
+            "C": "Dissemination",
+            "D": "Comprehension"
+          },
+          "correct": "A",
+          "explanations": {
+            "A": "Correct. Uniform enforcement requires the policy to apply regardless of an employee's status or assignment.",
+            "B": "This concerns whether the policy is intelligible, not whether it is applied equally.",
+            "C": "This concerns policy availability, not differences in how employees are treated.",
+            "D": "This concerns understanding the requirements, not unequal consequences for breaches."
+          }
+        },
+        {
+          "question": "A worker claims that a policy cannot be enforced because it was never made available to them. Which response best reflects the five criteria?",
+          "options": {
+            "A": "The claim is irrelevant because every employee must know every policy",
+            "B": "The claim matters because enforceability depends partly on proper dissemination",
+            "C": "The claim proves that the policy is automatically illegal",
+            "D": "The claim matters only if the worker disagrees with the policy"
+          },
+          "correct": "B",
+          "explanations": {
+            "A": "This ignores the requirement that policies must be made readily available to those expected to follow them.",
+            "B": "Correct. Dissemination is a condition of enforceability, so lack of access can undermine enforcement.",
+            "C": "This confuses a failure in policy enforceability with the legal status of the policy itself.",
+            "D": "Access matters independently of whether an employee agrees with the policy."
+          }
+        },
+        {
+          "question": "A company provides a policy in an accessible format, checks that staff understand it and obtains their agreement. It then applies the rules inconsistently. What is the best diagnosis?",
+          "options": {
+            "A": "Dissemination and review have both failed",
+            "B": "Comprehension and compliance have both failed",
+            "C": "All five criteria have automatically failed",
+            "D": "Only uniform enforcement has failed here"
+          },
+          "correct": "D",
+          "explanations": {
+            "A": "This misidentifies the problem; access and intelligibility have already been addressed.",
+            "B": "This overlooks the stated evidence that employees understand and agree to the policy.",
+            "C": "This overstates the failure; the scenario identifies a specific weakness in equal application.",
+            "D": "Correct. A policy may satisfy earlier conditions but still fail if it is not applied equally."
+          }
+        },
+        {
+          "question": "A manager argues that employees should be punished for breaking a policy even when it was unavailable, unclear and never explained. What is the strongest criticism?",
+          "options": {
+            "A": "The manager has confused policy with a professional code",
+            "B": "The manager assumes compliance means employees can be punished without agreement",
+            "C": "The manager is ignoring the conditions that make a policy enforceable",
+            "D": "The manager is treating every policy breach as a criminal offence"
+          },
+          "correct": "C",
+          "explanations": {
+            "A": "This may be a separate distinction, but it does not address the missing enforceability conditions.",
+            "B": "This focuses on one criterion and overlooks the failures of access, clarity and understanding.",
+            "C": "Correct. Enforceability depends on the five criteria, not simply on management declaring a rule.",
+            "D": "This confuses internal policy enforcement with criminal punishment under law."
+          }
+        }
+      ]
+    },
+    {
+      "after_heading": "3. Virtue ethics: focus on the kind of person you should become",
+      "questions": [
+        {
+          "question": "A manager says an action is right because the community has accepted it for generations. Which theory fits?",
+          "options": {
+            "A": "Kantianism",
+            "B": "Utilitarianism",
+            "C": "Relativism",
+            "D": "Virtue ethics"
+          },
+          "correct": "C",
+          "explanations": {
+            "A": "Kantianism tests universal moral rules, not cultural acceptance.",
+            "B": "Utilitarianism evaluates consequences and overall well-being, not custom as the test.",
+            "C": "Correct. Relativism evaluates right and wrong in relation to a culture or society's customs.",
+            "D": "Virtue ethics focuses on character; the manager's argument relies on community acceptance."
+          }
+        },
+        {
+          "question": "A student asks whether an action is right because God commands it. Which theory is this?",
+          "options": {
+            "A": "Divine command theory",
+            "B": "Social contract theory",
+            "C": "Virtue ethics",
+            "D": "Utilitarianism"
+          },
+          "correct": "A",
+          "explanations": {
+            "A": "Correct. Divine command theory locates rightness in what God commands and wrongness in what God forbids.",
+            "B": "Social contract theory concerns shared rules for mutual benefit, not divine commands.",
+            "C": "Virtue ethics evaluates character and good qualities, not primarily religious commands.",
+            "D": "Utilitarianism evaluates consequences and overall well-being, not divine commands."
+          }
+        },
+        {
+          "question": "A developer admits a mistake to become an honest and courageous professional. Which theory best explains this?",
+          "options": {
+            "A": "Relativism",
+            "B": "Divine command theory",
+            "C": "Kantianism",
+            "D": "Virtue ethics"
+          },
+          "correct": "D",
+          "explanations": {
+            "A": "Relativism focuses on cultural acceptance, not the character the developer wants to develop.",
+            "B": "No religious command is given as the reason for the decision.",
+            "C": "Kantianism examines duties and universal rules; this reason centres on character.",
+            "D": "Correct. Virtue ethics asks what a person of good character would do and values honesty and courage."
+          }
+        },
+        {
+          "question": "A student says virtue ethics gives a precise instruction for every unfamiliar case. What is the best correction?",
+          "options": {
+            "A": "It focuses on consequences, so outcomes are always measurable",
+            "B": "It focuses on character but may not specify an exact action in a new case",
+            "C": "It focuses on cultural acceptance, so the majority settles every case",
+            "D": "It focuses on legal authority, so courts determine virtue"
+          },
+          "correct": "B",
+          "explanations": {
+            "A": "This describes a consequence-focused approach, not virtue ethics.",
+            "B": "Correct. Virtue ethics guides character, but may not provide a precise action for every unfamiliar situation.",
+            "C": "This confuses virtue ethics with relativism; cultural acceptance is not its central test.",
+            "D": "Legal enforcement is not the definition of virtue or good character."
+          }
+        },
+        {
+          "question": "Two communities judge the same practice differently. Which response best reflects relativism?",
+          "options": {
+            "A": "Cultural settings can lead communities to judge a practice differently",
+            "B": "Only the larger community can determine right and wrong",
+            "C": "The practice is right whenever it maximises total benefit",
+            "D": "The practice is right only when everyone agrees"
+          },
+          "correct": "A",
+          "explanations": {
+            "A": "Correct. Relativism recognises that cultural customs and social settings influence moral judgements.",
+            "B": "Population size is not the defining test; relativism concerns cultural context.",
+            "C": "This is utilitarian reasoning about consequences, not cultural difference.",
+            "D": "This resembles agreement-based reasoning; unanimous consent is not relativism's test."
+          }
+        }
+      ]
+    },
+    {
+      "after_heading": "6. Social contract theory: rules exist for mutual protection",
+      "questions": [
+        {
+          "question": "A developer asks whether a rule against lying could be accepted if everyone followed it. Which theory is this?",
+          "options": {
+            "A": "Utilitarianism",
+            "B": "Kantianism",
+            "C": "Relativism",
+            "D": "Social contract theory"
+          },
+          "correct": "B",
+          "explanations": {
+            "A": "Utilitarianism asks which outcome produces the greatest well-being.",
+            "B": "Correct. Kantianism tests whether the principle behind an action could be accepted as a universal rule.",
+            "C": "Relativism asks what a culture accepts, not whether a rule can be universalised.",
+            "D": "Social contract theory asks whether rational people would agree to rules for mutual benefit."
+          }
+        },
+        {
+          "question": "A hostel limits noisy activities so residents can rest. Students accept the restriction for everyone's benefit. Which theory fits best?",
+          "options": {
+            "A": "Divine command theory",
+            "B": "Virtue ethics",
+            "C": "Social contract theory",
+            "D": "Relativism"
+          },
+          "correct": "C",
+          "explanations": {
+            "A": "This asks what God commands, not why people accept shared restrictions.",
+            "B": "This focuses on residents' character rather than mutual agreement.",
+            "C": "Correct. Social contract theory explains accepting common rules in exchange for mutual protection and benefits.",
+            "D": "Relativism focuses on cultural acceptance, not shared rules for mutual benefit."
+          }
+        },
+        {
+          "question": "A company selects the option that creates the greatest overall benefit and reduces harm. Which theory guides it?",
+          "options": {
+            "A": "Utilitarianism",
+            "B": "Kantianism",
+            "C": "Virtue ethics",
+            "D": "Social contract theory"
+          },
+          "correct": "A",
+          "explanations": {
+            "A": "Correct. Utilitarianism evaluates consequences and seeks the greatest overall well-being with the least harm.",
+            "B": "Kantianism emphasises duties and universal rules rather than maximising total outcomes.",
+            "C": "Virtue ethics focuses on the decision-maker's character, not total consequences.",
+            "D": "Social contract theory focuses on agreement and mutual protection, not primarily total benefit."
+          }
+        },
+        {
+          "question": "A decision benefits most users but seriously harms a smaller group. Which limitation of utilitarianism should be considered?",
+          "options": {
+            "A": "It ignores cultural acceptance",
+            "B": "It cannot take consequences into account",
+            "C": "It requires unanimous agreement",
+            "D": "It may excuse serious harm to a minority"
+          },
+          "correct": "D",
+          "explanations": {
+            "A": "This is a concern associated with cultural relativism, not the main utilitarian limitation.",
+            "B": "Consequences are central to utilitarianism; the theory does consider them.",
+            "C": "Unanimous agreement is not utilitarianism's defining requirement.",
+            "D": "Correct. A key criticism is that majority benefit may appear to justify serious harm to a minority."
+          }
+        },
+        {
+          "question": "A system affects people who did not help agree on its rules. Which question raises a concern for social contract theory?",
+          "options": {
+            "A": "Does it make every user more virtuous?",
+            "B": "Who was included in agreeing to the rules?",
+            "C": "Could everyone universalise its rule?",
+            "D": "Does it reflect the largest community's customs?"
+          },
+          "correct": "B",
+          "explanations": {
+            "A": "This focuses on character development, not participation in an agreement.",
+            "B": "Correct. Social contract theory raises questions about inclusion and representation of affected people.",
+            "C": "This is the universal-rule test associated with Kantianism.",
+            "D": "This focuses on cultural acceptance rather than who had a voice in the agreement."
+          }
+        }
+      ]
+    },
+    {
+      "after_heading": "How does Gyekye challenge relativism?",
+      "questions": [
+        {
+          "question": "A community defends a harmful practice because it is traditional. How would Gyekye's position examine it?",
+          "options": {
+            "A": "Accept it because customs settle every moral question",
+            "B": "Reject community values because individuals should ignore others",
+            "C": "Consider shared values and individual rights and dignity",
+            "D": "Judge it only by benefit to the largest group"
+          },
+          "correct": "C",
+          "explanations": {
+            "A": "This reduces the position to strict relativism; Gyekye also considers individual rights and dignity.",
+            "B": "This rejects the importance of community, whereas moderate communitarianism recognises both sides.",
+            "C": "Correct. Gyekye's position balances the common good with the inherent rights and dignity of individuals.",
+            "D": "This applies a consequence-only test and overlooks individual dignity and rights."
+          }
+        },
+        {
+          "question": "A student says academic achievement determines a person's worth. Which idea challenges this?",
+          "options": {
+            "A": "Inherent dignity does not depend on achievements",
+            "B": "Dignity depends on agreement with community customs",
+            "C": "Worth is measured by usefulness to others",
+            "D": "Rights disappear when the community sets rules"
+          },
+          "correct": "A",
+          "explanations": {
+            "A": "Correct. Inherent dignity means each person has worth as a human being, not because of wealth or achievement.",
+            "B": "This makes dignity depend on cultural approval, contrary to the recognition of individual worth.",
+            "C": "This makes human value depend on utility; inherent dignity is independent of usefulness.",
+            "D": "Community membership does not remove individual rights in moderate communitarianism."
+          }
+        },
+        {
+          "question": "A university expects students to contribute to the community while recognising their personal rights. Which position is this?",
+          "options": {
+            "A": "Strict individualism",
+            "B": "Strict relativism",
+            "C": "Utilitarianism",
+            "D": "Moderate communitarianism"
+          },
+          "correct": "D",
+          "explanations": {
+            "A": "Strict individualism would not capture the importance given to shared community interests.",
+            "B": "Strict relativism makes cultural approval the moral test, unlike the balance described.",
+            "C": "Utilitarianism focuses on overall consequences, not this specific balance of community and individual rights.",
+            "D": "Correct. Moderate communitarianism recognises community dependence while preserving individual rights and dignity."
+          }
+        },
+        {
+          "question": "A majority supports a rule that unfairly treats a smaller group. What must the university consider?",
+          "options": {
+            "A": "Whether the majority has enough votes",
+            "B": "Whether it respects students' dignity and rights",
+            "C": "Whether the rule is a long-standing tradition",
+            "D": "Whether it is convenient for administrators"
+          },
+          "correct": "B",
+          "explanations": {
+            "A": "Majority support alone does not settle the issue or erase individual rights.",
+            "B": "Correct. The university must consider affected students' rights and inherent dignity as well as community interests.",
+            "C": "Tradition is not the final moral test; it can be examined against rights and dignity.",
+            "D": "Administrative convenience does not replace consideration of individual rights."
+          }
+        },
+        {
+          "question": "A student says relativism and Gyekye both make community approval the final test. What is the error?",
+          "options": {
+            "A": "Confusing cultural approval with balancing rights and community",
+            "B": "Confusing character development with legal enforcement",
+            "C": "Confusing consequences with religious authority",
+            "D": "Confusing policy acknowledgement with policy access"
+          },
+          "correct": "A",
+          "explanations": {
+            "A": "Correct. Relativism emphasises cultural acceptance, while Gyekye also recognises individual rights and dignity.",
+            "B": "This introduces unrelated concepts; the actual distinction concerns culture and individual rights.",
+            "C": "This mixes other ethical approaches and does not address the comparison.",
+            "D": "This mixes policy criteria; the question concerns moral theories, not policy enforcement."
+          }
+        }
+      ]
+    },
+    {
+      "after_heading": "Step 4: Choose and justify",
+      "questions": [
+        {
+          "question": "An engineer identifies affected users, possible harms and what happened before deciding. Which step is this?",
+          "options": {
+            "A": "Applying each theory's test",
+            "B": "Noting where theories diverge",
+            "C": "Identifying the facts",
+            "D": "Choosing and justifying a position"
+          },
+          "correct": "C",
+          "explanations": {
+            "A": "Theories are applied after the situation is understood; the engineer is establishing the facts.",
+            "B": "This compares different theories' conclusions, which has not yet happened.",
+            "C": "Correct. Identifying facts means clarifying what happened, who is involved and what is at stake.",
+            "D": "This is the final stage; the engineer is still gathering and clarifying information."
+          }
+        },
+        {
+          "question": "A student explains that one theory focuses on consequences while another focuses on duties. Which step is this?",
+          "options": {
+            "A": "Identifying the facts",
+            "B": "Noting divergence",
+            "C": "Choosing and justifying a position",
+            "D": "Disseminating a policy"
+          },
+          "correct": "B",
+          "explanations": {
+            "A": "This establishes what happened in the case; the student is comparing theories.",
+            "B": "Correct. Noting divergence means identifying where theories disagree and explaining their different reasoning.",
+            "C": "This is the final decision stage, after the disagreement has been examined.",
+            "D": "Dissemination is a policy criterion, not a step in comparing ethical theories."
+          }
+        },
+        {
+          "question": "After examining facts and theories, a student selects an approach and explains why it fits. Which step is this?",
+          "options": {
+            "A": "Choosing and justifying a position",
+            "B": "Identifying the facts",
+            "C": "Applying each theory's test",
+            "D": "Noting divergence"
+          },
+          "correct": "A",
+          "explanations": {
+            "A": "Correct. The final step is to select a position and defend it with reasons linked to the analysis.",
+            "B": "This is the opening step; the student has already examined the facts.",
+            "C": "This applies theories to the case; the student has moved on to the final decision.",
+            "D": "This identifies disagreements; the student is now selecting and defending a position."
+          }
+        },
+        {
+          "question": "A student says all ethical theories must reach the same answer because they all concern right and wrong. What is the correction?",
+          "options": {
+            "A": "They use identical tests despite different names",
+            "B": "Only one theory may be applied to a computing problem",
+            "C": "Their different focuses can lead to different recommendations",
+            "D": "An organisation's policy determines every theory's answer"
+          },
+          "correct": "C",
+          "explanations": {
+            "A": "Theories are not interchangeable; they use different tests such as consequences, duties and character.",
+            "B": "Different theories can be applied to examine the same situation.",
+            "C": "Correct. Ethical theories approach problems differently, so their reasoning and recommendations may diverge.",
+            "D": "Policy may matter, but it does not determine every philosophical theory's conclusion."
+          }
+        },
+        {
+          "question": "A developer says reporting a security flaw is unnecessary because it may embarrass the company. What best reflects the four-step method?",
+          "options": {
+            "A": "Accept the view because the company owns the application",
+            "B": "Decide immediately that public disclosure is always required",
+            "C": "Ignore users because only the developer's intention matters",
+            "D": "Weigh affected users, apply theories, then justify a response"
+          },
+          "correct": "D",
+          "explanations": {
+            "A": "Ownership does not settle the ethical issue; relevant facts and affected parties must be considered.",
+            "B": "This skips analysis and assumes one response is always correct.",
+            "C": "This ignores affected people; identifying them is part of understanding the facts.",
+            "D": "Correct. The method moves from facts to theory-based analysis, divergence and a reasoned final position."
+          }
+        }
+      ]
+    }
+  ],
+  "end_quiz": {
+    "questions": [
+      {
+        "question": "A company follows the law when collecting user information but disregards users' interests. Which analysis best combines law and ethics?",
+        "options": {
+          "A": "Legal permission settles the ethical question",
+          "B": "The practice may be lawful but still deserves ethical examination",
+          "C": "It is automatically a professional code because it involves software",
+          "D": "It becomes a personal moral belief when written as policy"
+        },
+        "correct": "B",
+        "explanations": {
+          "A": "This assumes legal and ethical standards are identical; lawful conduct can still be ethically questionable.",
+          "B": "Correct. Law and ethics are distinct, so legal permission does not remove the need to examine effects on users.",
+          "C": "The subject matter does not determine the source of an obligation; data handling is not automatically a professional code.",
+          "D": "An organisational policy does not become an individual's personal moral belief merely by being published."
+        }
+      },
+      {
+        "question": "Hostel residents accept quiet hours because the restriction protects everyone's rest. Which pair best explains this?",
+        "options": {
+          "A": "Relativism and divine command theory",
+          "B": "Virtue ethics and Kantianism",
+          "C": "Social contract theory and the common good",
+          "D": "Utilitarianism and professional conduct"
+        },
+        "correct": "C",
+        "explanations": {
+          "A": "These concern cultural acceptance and divine commands, not shared rules for mutual benefit.",
+          "B": "These concern character and universal duties, not most directly the shared agreement described.",
+          "C": "Correct. Social contract theory explains accepting rules for mutual benefit; the common good concerns what benefits the community.",
+          "D": "Utilitarianism may assess overall benefit, but professional conduct concerns standards of a profession."
+        }
+      },
+      {
+        "question": "A university applies its lab rules to undergraduates but lets postgraduate students break the same rules without consequence. Which criterion has failed?",
+        "options": {
+          "A": "Comprehension",
+          "B": "Dissemination",
+          "C": "Compliance",
+          "D": "Uniform enforcement"
+        },
+        "correct": "D",
+        "explanations": {
+          "A": "Comprehension concerns understanding; the stated problem is unequal treatment.",
+          "B": "Dissemination concerns access; the policy is already being applied to some staff.",
+          "C": "Compliance concerns acknowledgement or agreement, not different treatment by rank.",
+          "D": "Correct. Uniform enforcement requires the rules to apply equally, whatever a person's status."
+        }
+      },
+      {
+        "question": "A community accepts a practice that disadvantages a minority. Which response combines Gyekye's position with the limitation of relativism?",
+        "options": {
+          "A": "Cultural acceptance makes the practice right for everyone",
+          "B": "Weigh it against individual rights, dignity and community good",
+          "C": "It is right if it makes the largest number comfortable",
+          "D": "It is right if everyone develops the same character trait"
+        },
+        "correct": "B",
+        "explanations": {
+          "A": "This repeats the limitation of strict relativism; majority approval does not erase individual rights.",
+          "B": "Correct. Gyekye's moderate communitarianism balances community interests with individual dignity and rights.",
+          "C": "This applies a simplified consequence-only test and overlooks individual dignity.",
+          "D": "This confuses community practices with virtue ethics and does not address individual rights."
+        }
+      },
+      {
+        "question": "A developer finds a flaw in a bank app. She considers affected users, professional honesty, universal rules and possible consequences. What best describes her approach?",
+        "options": {
+          "A": "She is combining ethical theories to analyse facts before justifying a decision",
+          "B": "She is applying only relativism because the bank has a culture",
+          "C": "She is treating policy acknowledgement as proof the flaw is acceptable",
+          "D": "She is replacing legal requirements with personal morals"
+        },
+        "correct": "A",
+        "explanations": {
+          "A": "Correct. She is considering affected parties and applying different ethical tests before reaching a reasoned decision.",
+          "B": "This narrows the analysis to culture; she is also considering character, rules and consequences.",
+          "C": "Policy acknowledgement does not prove ethical approval of a security flaw.",
+          "D": "Ethical reasoning does not mean legal requirements disappear or are replaced by personal beliefs."
+        }
+      }
+    ]
+  }
+}

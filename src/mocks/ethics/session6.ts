@@ -4,7 +4,7 @@ import type { Session } from "./types"
 // Session 6 slides: "Ethical decision-making and duties".
 const markdown = String.raw`## A five-step decision model
 
-So far we've collected theories, principles, codes and predictors. Today we turn all of that into a **process** you can follow when a real decision lands on your desk (slide 3).
+So far we've collected theories, principles, codes and predictors. Today we turn all of that into a **process** you can follow when a real decision lands on your desk.
 
 | Step | Question to answer | Output |
 |---|---|---|
@@ -14,11 +14,11 @@ So far we've collected theories, principles, codes and predictors. Today we turn
 | **4. Implementation** | Who acts, by when, and with which control? | One owner, one date, one control |
 | **5. Results** | Did it work, and is the duty now met? | A dated review; reopen step 1 if harm remains |
 
-Three rules hold the model together (slide 4). Each step has **one written output** before the next begins. **Skipping alternatives** is the usual cause of decisions with only one option. And **new facts at step 5 reopen step 1** rather than closing the case: it's a loop, not a line.
+Three rules hold the model together. Each step has **one written output** before the next begins. **Skipping alternatives** is the usual cause of decisions with only one option. And **new facts at step 5 reopen step 1** rather than closing the case: it's a loop, not a line.
 
 ### Steps 1 and 2: problem and alternatives
 
-A good problem statement names **one actor, one duty and one harm** (slide 5). Compare:
+A good problem statement names **one actor, one duty and one harm**. Compare:
 
 - **Weak:** "The lab is handling data badly."
 - **Strong:** "The lab team must protect student data, and collecting it without consent risks harm."
@@ -27,13 +27,13 @@ The strong version tells you *who* must act, *what* they owe, and *what goes wro
 
 Then generate **at least three alternatives**, including **one that stops the activity**. And they must differ **in kind**, not just in wording.
 
-> **Try it yourself.** A university IT technician finds student records in an **unencrypted shared folder**. Her manager says: "Leave it; we fix it next year." (slide 12) Write a one-sentence problem statement.
+> **Try it yourself.** A university IT technician finds student records in an **unencrypted shared folder**. Her manager says: "Leave it; we fix it next year." Write a one-sentence problem statement.
 >
 > **Answer.** One version: "The IT team must keep student records secure, and leaving them in an unencrypted shared folder until next year risks exposing them." It names an actor (the IT team), a duty (keep records secure) and a harm (exposure). Check it against the weak example: unlike "data is handled badly", it says who, what and why it matters.
 
 ## Step 3: evaluation and stakeholders
 
-Every option goes through the **same four tests** (slide 6):
+Every option goes through the **same four tests**:
 
 | Test | Question for each option | Warning sign |
 |---|---|---|
@@ -46,7 +46,7 @@ Every option goes through the **same four tests** (slide 6):
 
 ### Who has a stake?
 
-For the unencrypted-folder case, the slides map the stakeholders like this (slide 7):
+For the unencrypted-folder case, the stakeholders map like this:
 
 | Stakeholder | Interest in the outcome | Question to ask |
 |---|---|---|
@@ -58,7 +58,7 @@ For the unencrypted-folder case, the slides map the stakeholders like this (slid
 
 ### The power and interest grid
 
-Not every stakeholder needs the same attention. Sort them on a two-by-two grid (slide 8):
+Not every stakeholder needs the same attention. Sort them on a two-by-two grid:
 
 - **High power, high interest:** manage closely and consult before deciding.
 - **High power, low interest:** keep satisfied with clear, brief updates.
@@ -67,15 +67,15 @@ Not every stakeholder needs the same attention. Sort them on a two-by-two grid (
 
 > **Pause and think.** In the folder case, where would you put the students on the grid, and why does the fairness test care?
 >
-> **Answer.** The students have **high interest**, since it's their records at risk, but **low power**: they probably don't even know the folder exists, and they can't fix it themselves. So the grid says to keep them informed and listen to their concerns. The fairness test asks who bears the cost of each option. If the manager's "fix it next year" option is chosen, the department saves money and time while the students carry all the risk. That's exactly the warning sign the slide names: the cost falls on those with the least power.
+> **Answer.** The students have **high interest**, since it's their records at risk, but **low power**: they probably don't even know the folder exists, and they can't fix it themselves. So the grid says to keep them informed and listen to their concerns. The fairness test asks who bears the cost of each option. If the manager's "fix it next year" option is chosen, the department saves money and time while the students carry all the risk. That's exactly the warning sign: the cost falls on those with the least power.
 
 ## Steps 4 and 5, motives and duties
 
-**Implementation** names **one owner, one date and one control** (slide 9). The **results review** asks what changed, who was affected, and whether the duty is now met. If it finds harm remaining, it reopens step 1. And record each decision, so a later reviewer can check the reasoning.
+**Implementation** names **one owner, one date and one control**. The **results review** asks what changed, who was affected, and whether the duty is now met. If it finds harm remaining, it reopens step 1. And record each decision, so a later reviewer can check the reasoning.
 
 ### MICE: why insiders betray trust
 
-When you write the problem statement, it helps to ask what might be driving the people involved. The **MICE** model lists four insider motives (slide 10):
+When you write the problem statement, it helps to ask what might be driving the people involved. The **MICE** model lists four insider motives:
 
 | Motive | Meaning | Question for step 1 |
 |---|---|---|
@@ -86,7 +86,7 @@ When you write the problem statement, it helps to ask what might be driving the 
 
 ### ACM duties in the process
 
-Four ACM duties come up again and again in decision-making (slide 11):
+Four ACM duties come up again and again in decision-making:
 
 - **2.4** Accept and provide appropriate professional review: get the evaluation peer-reviewed before implementation.
 - **2.6** Perform work only in areas of competence: refer a legal question to someone competent in privacy law.
@@ -97,7 +97,7 @@ Four ACM duties come up again and again in decision-making (slide 11):
 
 ## Escalation, whistleblowing and policy
 
-Back to our technician. Her manager has said "leave it". What now? She writes an **escalation memo** with six elements (slide 14):
+Back to our technician. Her manager has said "leave it". What now? She writes an **escalation memo** with six elements:
 
 | Element | What it contains | Example entry |
 |---|---|---|
@@ -110,7 +110,7 @@ Back to our technician. Her manager has said "leave it". What now? She writes an
 
 ### When to go outside
 
-Whistleblowing has conditions (slide 16):
+Whistleblowing has conditions:
 
 - **Report internally first** when a safe internal channel exists.
 - Disclose **outside** only when internal routes have failed or are unsafe, or the harm is **serious and urgent**.
@@ -119,7 +119,7 @@ Whistleblowing has conditions (slide 16):
 
 ### Acceptable-use policies
 
-The best way to avoid the next folder problem is a clear **acceptable-use policy (AUP)**. It has five elements (slide 17):
+The best way to avoid the next folder problem is a clear **acceptable-use policy (AUP)**. It has five elements:
 
 - **Scope:** who and what it covers. *"All staff, students and contractors using university devices."*
 - **Permitted use:** what's allowed. *"Official work and limited personal use that does not interfere with duties."*
@@ -127,9 +127,9 @@ The best way to avoid the next folder problem is a clear **acceptable-use policy
 - **Consequences:** a proportionate response. *"Breaches are handled under the staff disciplinary procedure."*
 - **Review date:** when it's revisited. *"Reviewed every 12 months."*
 
-Each clause should be **clear**, **enforceable**, **proportionate** and **reviewable** (slide 18).
+Each clause should be **clear**, **enforceable**, **proportionate** and **reviewable**.
 
-> **Pause and think.** A lab wants to take attendance with facial recognition, without asking students (slide 13). Give two alternatives for step 2 that reduce the harm without ending the project.
+> **Pause and think.** A lab wants to take attendance with facial recognition, without asking students. Give two alternatives for step 2 that reduce the harm without ending the project.
 >
 > **Answer.** One alternative is to make facial recognition **opt-in**, asking for each student's informed consent and offering a non-biometric way to sign in for anyone who declines. Another is to use a **less intrusive method** for attendance, such as a QR code or a card tap, while the lab keeps its other work going. Both differ in kind from the original plan, not just in wording, which is what step 2 demands. Remember too that the model asks for one option that **stops** the activity, so your full list should include "don't collect faces at all".
 `
@@ -144,14 +144,14 @@ export const session6: Session = {
     "An **escalation memo** has six elements; disclose outside only when internal routes fail or harm is urgent.",
   ],
   action_items: [
-    { id: "eth-a6-1", type: "other", text: "Draft the **150-word escalation memo** from slide 15, with all six elements.", item_order: 1 },
-    { id: "eth-a6-2", type: "other", text: "Draft **three AUP clauses** on personal storage (slide 18): permitted, prohibited, consequences.", item_order: 2 },
+    { id: "eth-a6-1", type: "other", text: "Draft a **150-word escalation memo**, with all six elements.", item_order: 1 },
+    { id: "eth-a6-2", type: "other", text: "Draft **three AUP clauses** on personal storage: permitted, prohibited, consequences.", item_order: 2 },
   ],
   quizzes: [
     quiz("eth-s6-mini", "mini", [
       question(1, "Which of these is the strongest problem statement for step 1?", "A", [
         ["\"The records office must protect exam results; emailing them unencrypted risks exposure.\"", "Correct. It names one actor (the records office), one duty (protect results) and one harm (exposure)."],
-        ["\"The records office is handling exam data badly and really needs to improve.\"", "This is the weak pattern from the slides: no clear duty and no named harm."],
+        ["\"The records office is handling exam data badly and really needs to improve.\"", "This is the weak pattern: no clear duty and no named harm."],
         ["\"Someone should probably look into how exam results are being sent out.\"", "This names no actor and no harm."],
         ["\"Encryption software is expensive, so the IT budget must increase this year.\"", "This jumps to a solution and a budget, not the ethical problem."],
       ], "B"),
@@ -159,7 +159,7 @@ export const session6: Session = {
         ["They differ only in wording; none stops it", "Correct. Step 2 needs at least three options that differ in kind, including one that stops the activity."],
         ["It has too many alternatives", "This reverses the rule. The model asks for at least three."],
         ["Alternatives should come after evaluation", "This mixes up the order. Alternatives are step 2; evaluation is step 3."],
-        ["Nothing: two options are enough for step 2", "This ignores the slide's minimum of three, one stopping the activity."],
+        ["Nothing: two options are enough for step 2", "This ignores the minimum of three, one stopping the activity."],
       ], "D"),
       question(3, "An option for handling a data leak would only work if the press never found out. Which evaluation test does it fail?", "A", [
         ["The publicity test", "Correct. The warning sign is an option that only works if nobody knows."],
@@ -182,7 +182,7 @@ export const session6: Session = {
     ], { afterPart: 2 }),
     quiz("eth-s6-check", "checkpoint", [
       question(1, "An insider leaks data because someone is blackmailing him. Which MICE motive is this?", "A", [
-        ["Compromise (coercion)", "Correct. Compromise means being forced by threat or blackmail; the slides also call it coercion."],
+        ["Compromise (coercion)", "Correct. Compromise means being forced by threat or blackmail, also called coercion."],
         ["Ideology (a cause)", "This would mean he believes the act is justified, not that he's being forced."],
         ["Ego (recognition)", "This would mean a desire for status or recognition."],
         ["Money (financial need)", "This would mean pressure from financial need, which the case doesn't mention."],
@@ -193,7 +193,7 @@ export const session6: Session = {
         ["Memos should not include evidence", "Evidence is one of the six required elements."],
         ["The opinion should go in the deadline line", "This mixes up elements. The deadline says when a reply is needed."],
       ], "A"),
-      question(3, "When do the slides say disclosing outside the organisation may be justified?", "A", [
+      question(3, "When may disclosing outside the organisation be justified?", "A", [
         ["When internal routes fail, or harm is serious and urgent", "Correct. Otherwise, report internally first when a safe channel exists."],
         ["Whenever an employee disagrees with a manager", "This skips the conditions. Disagreement alone doesn't justify going outside."],
         ["Only after the harm has already happened", "This ignores serious and urgent harm, which can justify disclosure before it happens."],

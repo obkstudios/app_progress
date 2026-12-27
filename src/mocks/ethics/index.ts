@@ -1,6 +1,7 @@
 import type { FeedCourse, QuizWithQuestions } from "../../lib/topics"
 import { minutesFor, question, quiz, type MockTopic } from "../build"
 import { session1 } from "./session1"
+import { session1Gpt } from "./session1-gpt"
 import { session2 } from "./session2"
 import { session3 } from "./session3"
 import { session4 } from "./session4"
@@ -40,11 +41,20 @@ const lecture = {
 
 const sessions = [session1, session2, session3, session4, session5, session6, session7, session8]
 
-export const ethicsTopics: MockTopic[] = sessions.map((s, i) => ({
+// Session 1 is shown twice while Benniton compares the two writers: Claude's
+// version (mock-ethics-1) and ChatGPT's (mock-ethics-1-gpt), right after it
+// with the same topic number. Remove one when the comparison is done.
+const topicList = [
+  { id: "mock-ethics-1", order: 1, session: { ...session1, title: `${session1.title} (Claude version)` } },
+  { id: "mock-ethics-1-gpt", order: 1, session: session1Gpt },
+  ...sessions.slice(1).map((session, i) => ({ id: `mock-ethics-${i + 2}`, order: i + 2, session })),
+]
+
+export const ethicsTopics: MockTopic[] = topicList.map(({ id, order, session: s }) => ({
   ...lecture,
-  id: `mock-ethics-${i + 1}`,
+  id,
   title: s.title,
-  section_order: i + 1,
+  section_order: order,
   estimated_read_minutes: minutesFor(s.markdown),
   key_takeaways: s.key_takeaways,
   content_markdown: s.markdown,
@@ -73,10 +83,10 @@ export const ethicsFinal: QuizWithQuestions[] = [
       ["Autonomy vs beneficence", "Correct. It overrides the user's informed choice in order to protect them: paternalism."],
       ["Beneficence vs justice", "This would be a service that helps most people but leaves a minority without access."],
       ["Autonomy vs non-maleficence", "This would be a user insisting on something that could harm others."],
-      ["Justice vs non-maleficence", "This isn't one of the slides' conflicts, and the case is about overriding a choice."],
+      ["Justice vs non-maleficence", "This isn't one of the conflicts we studied, and the case is about overriding a choice."],
     ], "D"),
     question(4, "Which ACM imperative is most directly at stake when an app keeps users' minute-by-minute location forever and shares it with an analytics firm?", "A", [
-      ["1.6 Respect privacy", "Correct. Minute-by-minute location is highly personal, which is why the slides' tracking case puts privacy most at risk."],
+      ["1.6 Respect privacy", "Correct. Minute-by-minute location is highly personal, which is why the tracking case puts privacy most at risk."],
       ["1.5 Respect creative work", "This is about creative work and inventions, not location data."],
       ["2.7 Foster public awareness", "This is about public understanding, not collecting personal data."],
       ["3.7 Care for infrastructure", "A location app isn't necessarily part of society's infrastructure."],
@@ -91,7 +101,7 @@ export const ethicsFinal: QuizWithQuestions[] = [
       ["Pair him with a reviewer before deploying", "Correct. The choleric risk is skipping process under pressure; a reviewer puts the process back."],
       ["Give cautious members a formal role in risk reviews", "This helps, but it's aimed at using cautious people well, not checking a fast decision-maker."],
       ["Create a safe route for quieter members", "This is aimed at the quiet, conflict-avoiding risk."],
-      ["Judge him by his temperament", "The slides say never to use temperament to judge a person."],
+      ["Judge him by his temperament", "Temperament should never be used to judge a person."],
     ], "C"),
     question(7, "A payroll file can be edited by twelve people with no audit log. Adding an audit log that a manager reviews weekly works on which Routine Activity element?", "A", [
       ["The capable guardian", "Correct. A reviewed log is a real guardian: technology plus a person checking it."],
@@ -137,7 +147,7 @@ export const ethicsFinal: QuizWithQuestions[] = [
     ], "D"),
     question(14, "A student opens a classmate's university email account without permission to read her messages. Which provision is the core offence?", "A", [
       ["Act 1038 s.94, unlawful access", "Correct. Entering an account without authority is unlawful access."],
-      ["Act 1038 s.66, sexual extortion", "This is the classic citation mistake from slide 6: s.66 is not a hacking offence."],
+      ["Act 1038 s.66, sexual extortion", "This is the classic citation mistake: s.66 is not a hacking offence."],
       ["Act 843 s.31, notification of security compromises", "This is a breach-notice duty, not an offence."],
       ["Act 29 s.172, causing unlawful damage", "Nothing was damaged; she read the emails."],
     ], "A"),

@@ -1,0 +1,5 @@
+node_modules/
+# Real keys stay on your machine only.
+.env
+# Transcripts the local test command writes. They come from real lectures.
+output/

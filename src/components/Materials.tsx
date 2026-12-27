@@ -65,8 +65,8 @@ export default function Materials({ courseId, courseCode }: { courseId: string; 
     <section aria-labelledby="materials-heading" className="mt-10 pb-16 md:pb-0">
       <div className="flex items-end justify-between gap-4">
         <div>
-          <h2 id="materials-heading" className="text-lg font-extrabold">Your materials</h2>
-          <p className="mt-0.5 text-sm text-primary/55">Slides, PDFs and past questions for {courseCode}. Only you can see them.</p>
+          <h2 id="materials-heading" className="text-[0.6875rem] font-semibold tracking-[0.12em] text-primary/45 uppercase">Your materials</h2>
+          <p className="mt-1.5 text-sm text-primary/55">Slides, PDFs and past questions for {courseCode}. Only you can see them.</p>
         </div>
         {items && items.length > 0 && (
           <button type="button" onClick={() => setSheetOpen(true)} className="btn btn-outline btn-sm shrink-0">
@@ -83,7 +83,7 @@ export default function Materials({ courseId, courseCode }: { courseId: string; 
         <button
           type="button"
           onClick={() => setSheetOpen(true)}
-          className="group mt-4 flex w-full items-center gap-4 rounded-[1.25rem] border border-dashed border-primary/20 bg-white/60 px-5 py-5 text-left transition-colors hover:border-accent hover:bg-white"
+          className="group mt-4 flex w-full items-center gap-4 rounded-3xl border border-dashed border-primary/15 bg-white/60 px-5 py-5 text-left transition-colors hover:border-accent hover:bg-white"
         >
           <span className="grid h-11 w-11 shrink-0 place-items-center rounded-2xl bg-accent-soft text-amber-700 transition-transform group-hover:scale-105">
             <FileUp size={20} />
@@ -94,7 +94,7 @@ export default function Materials({ courseId, courseCode }: { courseId: string; 
           </span>
         </button>
       ) : (
-        <ul className="card mt-4 divide-y divide-primary/[0.06] overflow-hidden">
+        <ul className="paper mt-4 divide-y divide-primary/[0.06] overflow-hidden">
           {items.map((m) => (
             <li key={m.id} className="flex items-center gap-3 px-4 py-3 sm:px-5">
               <button

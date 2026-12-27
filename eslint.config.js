@@ -20,4 +20,9 @@ export default defineConfig([
       parserOptions: { ecmaFeatures: { jsx: true } },
     },
   },
+  {
+    // The backend runs in Node, not the browser: allow process, Buffer etc.
+    files: ['backend/**/*.ts'],
+    languageOptions: { globals: globals.node },
+  },
 ])

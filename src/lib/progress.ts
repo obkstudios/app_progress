@@ -43,3 +43,11 @@ export function saveProgress(topicId: string, step: number, total: number) {
 export function fractionDone(p: TopicProgress): number {
   return p.total > 1 ? Math.min(1, p.furthest / (p.total - 1)) : 1
 }
+
+export function isDone(p: TopicProgress | null | undefined) {
+  return !!p && fractionDone(p) >= 1
+}
+// Only opening a topic (still on step 1) doesn't count as started.
+export function isStarted(p: TopicProgress | null | undefined): p is TopicProgress {
+  return !!p && p.furthest > 0 && !isDone(p)
+}

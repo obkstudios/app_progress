@@ -15,6 +15,9 @@
   <meta name="apple-mobile-web-app-title" content="Lectify">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/favicon.svg">
+  <!-- Start downloading the font straight away, before the CSS asks for it,
+       so the text switches to Geist sooner. crossorigin is required for fonts. -->
+  <link rel="preload" href="/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
   <!-- What WhatsApp and other apps show when a Lectify link is shared. -->
   <meta property="og:title" content="Lectify">
   <meta property="og:description" content="Missed class? Missed nothing. Lecture notes, quick checks and quizzes for every topic.">

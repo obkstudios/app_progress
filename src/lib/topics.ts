@@ -20,7 +20,7 @@ export type FeedTopic = Pick<Topic, "id" | "course_id" | "title" | "section_orde
 }
 export type Feed = { courses: FeedCourse[]; topics: FeedTopic[] }
 
-export type QuizWithQuestions = Pick<Quiz, "id" | "kind" | "after_section" | "after_part" | "quiz_order"> & {
+export type QuizWithQuestions = Pick<Quiz, "id" | "kind" | "after_section" | "after_part" | "after_heading" | "quiz_order"> & {
   quiz_questions: QuizQuestion[]
 }
 export type TopicDetail = Pick<
@@ -93,7 +93,7 @@ export async function loadTopic(topicId: string): Promise<TopicPage | null> {
     // RLS hides the lecture-wide ones until the whole lecture is published.
     supabase
       .from("quizzes")
-      .select("id, kind, after_section, after_part, quiz_order, quiz_questions(*)")
+      .select("id, kind, after_section, after_part, after_heading, quiz_order, quiz_questions(*)")
       .eq("recording_id", topic.recording_id)
       .or(`topic_id.eq.${topic.id},topic_id.is.null`),
   ])

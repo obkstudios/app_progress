@@ -1,5 +1,5 @@
 import { useState } from "react"
-import { Check, ChevronLeft, ChevronRight, CircleCheck, CircleX, ListChecks, RotateCcw, Sparkles, X } from "lucide-react"
+import { Check, ChevronLeft, ChevronRight, CircleCheck, CircleX, ListChecks, RotateCcw, X } from "lucide-react"
 import type { QuizWithQuestions } from "../lib/topics"
 import type { OptionLetter, QuizKind, QuizQuestion } from "../types/database"
 import Confetti from "./Confetti"
@@ -44,7 +44,9 @@ function QuizCard({ quiz }: { quiz: QuizWithQuestions }) {
   // After a review, the last question is shown again: don't replay its shake.
   const [hasReviewed, setHasReviewed] = useState(false)
 
-  const { title, hint } = TITLES[quiz.kind]
+  const { title } = TITLES[quiz.kind]
+  // A quick check inside the notes (after_heading) tests what was just read.
+  const hint = quiz.after_heading ? "A few questions on what you've just read, then carry on." : TITLES[quiz.kind].hint
   const results = answers.map((letter, i) => letter === questions[i].correct_option)
   const finished = index >= questions.length
   const allAnswered = answers.length === questions.length
@@ -82,34 +84,32 @@ function QuizCard({ quiz }: { quiz: QuizWithQuestions }) {
         setReviewing(0)
         setHasReviewed(true)
       }}
-      className="press inline-flex items-center gap-2 rounded-full border border-primary/20 bg-white px-5 py-2 text-sm font-semibold hover:border-primary/50"
+      className="quiz-btn quiz-btn-quiet"
     >
-      <ListChecks size={16} /> Review answers
+      <ListChecks size={15} /> Review answers
     </button>
   )
 
   return (
-    <section aria-label={title} className="relative rounded-3xl border border-primary/10 bg-white p-5 shadow-sm sm:p-6">
+    <section aria-label={title} className="paper relative px-5 py-6 sm:px-9 sm:py-8">
       <div className="flex items-start justify-between gap-3">
         <div>
-          <h2 className="flex items-center gap-2 text-lg font-bold">
-            <Sparkles size={20} className="shrink-0 text-accent" /> {title}
-          </h2>
-          <p className="mt-1 text-sm text-primary/60">{hint}</p>
+          <p className="text-[0.6875rem] font-semibold tracking-[0.12em] text-amber-700 uppercase">{title}</p>
+          <p className="mt-1 text-sm text-primary/50">{hint}</p>
         </div>
-        {reviewing !== null ? (
-          <span className="shrink-0 text-sm text-primary/60">{reviewing + 1} of {questions.length}</span>
-        ) : (
-          !finished && <span className="shrink-0 text-sm text-primary/60">{index + 1} of {questions.length}</span>
+        {(reviewing !== null || !finished) && (
+          <span className="shrink-0 rounded-md bg-primary/[0.05] px-2 py-0.5 text-xs font-semibold text-primary/60 tabular-nums">
+            {(reviewing ?? index) + 1} / {questions.length}
+          </span>
         )}
       </div>
 
-      {/* One dot per question: green right, red wrong, wide = the one on show.
-          While reviewing, each dot is a button that jumps to its question. */}
+      {/* One segment per question: green right, red wrong, orange = the one
+          on show. While reviewing, each segment is a button to its question. */}
       {questions.length > 1 && (
-        <div className="mt-3 flex flex-wrap gap-1.5" aria-hidden={reviewing === null}>
+        <div className="mt-5 flex gap-1" aria-hidden={reviewing === null}>
           {questions.map((q, i) => {
-            const colour = i < results.length ? (results[i] ? "bg-green-600" : "bg-red-500") : "bg-primary/15"
+            const colour = i < results.length ? (results[i] ? "bg-emerald-500" : "bg-rose-500") : "bg-primary/[0.08]"
             if (reviewing !== null) {
               return (
                 <button
@@ -118,15 +118,15 @@ function QuizCard({ quiz }: { quiz: QuizWithQuestions }) {
                   onClick={() => setReviewing(i)}
                   aria-label={`Question ${i + 1}, ${results[i] ? "right" : "wrong"}`}
                   aria-current={i === reviewing}
-                  className={`h-2 rounded-full transition-all duration-300 ${colour} ${i === reviewing ? "w-5" : "w-2 opacity-60 hover:opacity-100"}`}
+                  className={`h-1 flex-1 rounded-full transition-all duration-300 ${colour} ${i === reviewing ? "scale-y-[2]" : "opacity-50 hover:opacity-100"}`}
                 />
               )
             }
             return (
               <span
                 key={q.id}
-                className={`h-2 rounded-full transition-all duration-300 ${
-                  i < results.length ? `dot-pop w-2 ${colour}` : i === index ? "w-5 bg-accent" : "w-2 bg-primary/15"
+                className={`h-1 flex-1 rounded-full transition-colors duration-300 ${
+                  i < results.length ? colour : i === index ? "bg-accent" : "bg-primary/[0.08]"
                 }`}
               />
             )
@@ -145,31 +145,31 @@ function QuizCard({ quiz }: { quiz: QuizWithQuestions }) {
           onClose={() => setReviewing(null)}
         />
       ) : finished ? (
-        <div className="fade-in relative mt-5 rounded-2xl bg-accent-soft p-5 text-center">
+        <div className="fade-in relative mt-6 rounded-2xl border border-primary/[0.07] bg-cream/60 px-5 py-8 text-center">
           {score === questions.length && <Confetti pieces={26} spread={130} />}
-          <p className="text-3xl font-extrabold">{score} / {questions.length}</p>
-          <p className="mt-1 text-sm text-primary/70">
+          <p className="text-[0.6875rem] font-semibold tracking-[0.12em] text-primary/40 uppercase">Your score</p>
+          <p className="mt-2 text-5xl font-light tracking-[-0.04em] tabular-nums">
+            {score}<span className="text-primary/25">/{questions.length}</span>
+          </p>
+          <p className="mx-auto mt-3 max-w-sm text-sm text-primary/60">
             {score === questions.length
               ? "Everything right. Well done!"
               : score >= questions.length / 2
                 ? "Good effort. Review the ones you missed, then try again."
                 : "Go back over the parts above, then have another go. You'll get there."}
           </p>
-          <div className="mt-4 flex flex-wrap justify-center gap-2">
+          <div className="mt-6 flex flex-wrap justify-center gap-2">
             {reviewButton}
-            <button
-              onClick={restart}
-              className="press inline-flex items-center gap-2 rounded-full bg-primary px-5 py-2 text-sm font-semibold text-white hover:bg-primary-hover"
-            >
-              <RotateCcw size={16} /> Try again
+            <button onClick={restart} className="quiz-btn quiz-btn-main">
+              <RotateCcw size={15} /> Try again
             </button>
           </div>
         </div>
       ) : (
         // key={index}: each new question fades in fresh.
         <div key={index} className="fade-in">
-          <div className="mt-5 font-semibold"><Markdown>{current.question}</Markdown></div>
-          <div className="mt-4 grid gap-2">
+          <div className="quiz-question mt-6"><Markdown>{current.question}</Markdown></div>
+          <div className="mt-5 grid gap-2.5">
             {optionsOf(current).map((option) => (
               <Option
                 key={option.letter}
@@ -187,24 +187,21 @@ function QuizCard({ quiz }: { quiz: QuizWithQuestions }) {
           <div aria-live="polite">
             {checked && <Feedback question={current} picked={picked!} praise={PRAISE[index % PRAISE.length]} />}
           </div>
-          <div className="mt-4 flex flex-wrap items-center justify-end gap-3">
+          <div className="mt-5 flex flex-wrap items-center justify-end gap-3">
             {!checked ? (
-              <p className="mr-auto text-sm text-primary/60">
+              <p className="mr-auto text-xs text-primary/45">
                 {picked === null ? "Tap an answer twice to check it." : "Tap it again to check."}
               </p>
             ) : isLast && isQuickCheck && allAnswered ? (
               // No score screen for quick checks: the dots above already
               // show how it went, and the Continue button is just below.
               <>
-                <p className="mr-auto text-sm text-primary/60">Quick check done. Carry on with the notes.</p>
+                <p className="mr-auto text-sm text-primary/55">Quick check done. Carry on with the notes.</p>
                 {reviewButton}
               </>
             ) : (
-              <button
-                onClick={() => goTo(index + 1)}
-                className="press rounded-full bg-primary px-5 py-2 text-sm font-semibold text-white hover:bg-primary-hover"
-              >
-                {isLast ? "See my score" : "Next question"}
+              <button onClick={() => goTo(index + 1)} className="quiz-btn quiz-btn-main">
+                {isLast ? "See my score" : "Next question"} <ChevronRight size={15} />
               </button>
             )}
           </div>
@@ -229,9 +226,9 @@ function Review({ question, picked, position, total, onMove, onClose }: ReviewPr
   const isLast = position === total - 1
   return (
     <div className="fade-in">
-      <p className="mt-5 text-xs font-semibold uppercase tracking-wide text-primary/50">Reviewing your answers</p>
-      <div className="mt-1 font-semibold"><Markdown>{question.question}</Markdown></div>
-      <div className="mt-4 grid gap-2">
+      <p className="mt-6 text-[0.6875rem] font-semibold tracking-[0.12em] text-primary/40 uppercase">Reviewing your answers</p>
+      <div className="quiz-question mt-2"><Markdown>{question.question}</Markdown></div>
+      <div className="mt-5 grid gap-2.5">
         {optionsOf(question).map((option) => (
           <Option
             key={option.letter}
@@ -246,19 +243,12 @@ function Review({ question, picked, position, total, onMove, onClose }: ReviewPr
         ))}
       </div>
       <Feedback question={question} picked={picked} praise="Correct" />
-      <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
-        <button
-          onClick={() => onMove(position - 1)}
-          disabled={position === 0}
-          className="press inline-flex items-center gap-1 rounded-full border border-primary/20 px-4 py-2 text-sm font-semibold hover:border-primary/50 disabled:invisible"
-        >
-          <ChevronLeft size={16} /> Previous
+      <div className="mt-5 flex flex-wrap items-center justify-between gap-3">
+        <button onClick={() => onMove(position - 1)} disabled={position === 0} className="quiz-btn quiz-btn-quiet disabled:invisible">
+          <ChevronLeft size={15} /> Previous
         </button>
-        <button
-          onClick={() => (isLast ? onClose() : onMove(position + 1))}
-          className="press inline-flex items-center gap-1 rounded-full bg-primary px-5 py-2 text-sm font-semibold text-white hover:bg-primary-hover"
-        >
-          {isLast ? "Done reviewing" : <>Next <ChevronRight size={16} /></>}
+        <button onClick={() => (isLast ? onClose() : onMove(position + 1))} className="quiz-btn quiz-btn-main">
+          {isLast ? "Done reviewing" : <>Next <ChevronRight size={15} /></>}
         </button>
       </div>
     </div>
@@ -278,24 +268,20 @@ function Feedback({ question, picked, praise }: { question: QuizQuestion; picked
   const right = picked === question.correct_option
 
   return (
-    <div
-      className={`fade-in relative mt-4 rounded-r-xl border-l-4 bg-primary/[0.04] p-4 text-sm ${
-        right ? "border-green-600" : "border-red-500"
-      }`}
-    >
-      <p className={`relative flex items-center gap-2 text-base font-bold ${right ? "text-green-700" : "text-red-700"}`}>
-        {right ? <CircleCheck size={20} aria-hidden="true" /> : <CircleX size={20} aria-hidden="true" />}
-        {right ? praise : "Incorrect"}
+    <div className={`fade-in relative mt-4 rounded-2xl border p-4 text-sm leading-relaxed sm:p-5 ${right ? "border-emerald-200/80 bg-emerald-50/50" : "border-rose-200/80 bg-rose-50/50"}`}>
+      <p className={`relative flex items-center gap-2 font-semibold ${right ? "text-emerald-700" : "text-rose-700"}`}>
+        {right ? <CircleCheck size={17} aria-hidden="true" /> : <CircleX size={17} aria-hidden="true" />}
+        {right ? praise : "Not quite"}
       </p>
-      <div className="mt-2 text-primary/80">
+      <div className="mt-1.5 text-primary/75">
         <Markdown inline>{withoutCorrect(yours.explanation)}</Markdown>
       </div>
       {!right && (
-        <div className="mt-3 border-t border-primary/10 pt-3">
-          <p className="text-xs font-semibold uppercase tracking-wide text-primary/50">
-            Correct answer · Option {answer.letter}
+        <div className="mt-4 border-t border-primary/[0.08] pt-4">
+          <p className="text-[0.6875rem] font-semibold tracking-[0.12em] text-emerald-700 uppercase">
+            The answer is {answer.letter}
           </p>
-          <div className="mt-1 text-primary/80">
+          <div className="mt-1.5 text-primary/75">
             <Markdown inline>{withoutCorrect(answer.explanation)}</Markdown>
           </div>
         </div>
@@ -317,21 +303,23 @@ type OptionProps = {
 // One option. After checking: the right one turns green, your wrong pick
 // turns red, and the other two fade back.
 function Option({ letter, text, picked, correct, checked, still = false, onTap }: OptionProps) {
-  let box = picked ? "border-primary bg-accent-soft" : "border-primary/15 hover:border-primary/40"
-  let badge = picked ? "border-primary bg-primary text-white" : "border-primary/30"
+  let box = picked
+    ? "border-primary bg-primary/[0.025] shadow-[0_0_0_3px_rgb(30_27_75/0.06)]"
+    : "border-primary/[0.1] bg-white hover:border-primary/25 hover:bg-cream/40"
+  let badge = picked ? "border-primary bg-primary text-white" : "border-primary/15 text-primary/55"
   let motion = ""
   if (checked) {
     if (correct) {
-      box = "border-green-600 bg-green-50 text-green-700"
-      badge = "border-green-600 bg-green-600 text-white"
+      box = "border-emerald-500/70 bg-emerald-50/70 text-emerald-950"
+      badge = "border-emerald-600 bg-emerald-600 text-white"
       motion = still ? "" : "quiz-pop"
     } else if (picked) {
-      box = "border-red-500 bg-red-50 text-red-700"
-      badge = "border-red-500 bg-red-500 text-white"
+      box = "border-rose-400/80 bg-rose-50/70 text-rose-950"
+      badge = "border-rose-500 bg-rose-500 text-white"
       motion = still ? "" : "quiz-shake"
     } else {
-      box = "border-primary/10 opacity-50"
-      badge = "border-primary/20 text-primary/50"
+      box = "border-primary/[0.07] bg-white opacity-45"
+      badge = "border-primary/10 text-primary/40"
     }
   }
 
@@ -342,9 +330,9 @@ function Option({ letter, text, picked, correct, checked, still = false, onTap }
       disabled={checked}
       aria-pressed={picked}
       // touch-manipulation: a quick double-tap is two taps, not a zoom.
-      className={`press touch-manipulation flex items-center gap-3 rounded-xl border p-3 text-left text-sm transition-colors ${box} ${motion}`}
+      className={`press touch-manipulation flex items-center gap-3.5 rounded-2xl border px-4 py-3.5 text-left text-[0.9375rem] leading-snug transition-[background-color,border-color,box-shadow,opacity] ${box} ${motion}`}
     >
-      <span className={`grid h-6 w-6 shrink-0 place-items-center rounded-full border text-xs font-bold transition-colors ${badge}`}>
+      <span className={`grid h-7 w-7 shrink-0 place-items-center rounded-lg border text-xs font-semibold tabular-nums transition-colors ${badge}`}>
         {checked && correct ? (
           <Check size={14} strokeWidth={3} aria-label="Correct answer" />
         ) : checked && picked ? (

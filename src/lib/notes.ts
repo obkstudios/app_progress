@@ -22,6 +22,14 @@ export function formatDate(iso: string | null | undefined) {
   return new Date(iso).toLocaleDateString(undefined, { day: "numeric", month: "short", year: "numeric" })
 }
 
+// "45 min", "1 h 20 min".
+export function formatMinutes(minutes: number) {
+  if (minutes < 60) return `${minutes} min`
+  const h = Math.floor(minutes / 60)
+  const m = minutes % 60
+  return m ? `${h} h ${m} min` : `${h} h`
+}
+
 // The text pre-filled in WhatsApp when a student shares notes.
 export function whatsappShareUrl({ courseCode, title, url }: { courseCode: string; title: string; url: string }) {
   const text = `📚 ${courseCode}: "${title}" notes are ready on Lectify.\n${url}`
